@@ -223,6 +223,25 @@
           }
         },
         {
+          "uuid": "mwdg-1-1-0-response-p-009",
+          "profile-name": "response-profile-1-0:PROFILE_NAME_TYPE_GENERIC_RESPONSE_PROFILE",
+          "response-profile-1-0:response-profile-pac": {
+            "response-profile-capability": {
+              "operation-name": "/v1/inform-about-release-history-in-generic-representation",
+              "field-name": {
+                "field-name-reference": "/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-http-s-000/layer-protocol=0/http-server-interface-1-0:http-server-interface-pac/http-server-interface-capability/release-list=2/release-number"
+              },
+              "description": "Represents the third entry in the list of releases",
+              "datatype": "string"
+            },
+            "response-profile-configuration": {
+              "value": {
+                "value-reference": "/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-http-s-000/layer-protocol=0/http-server-interface-1-0:http-server-interface-pac/http-server-interface-capability/release-list=2/changes"
+              }
+            }
+          }
+        },
+        {
           "uuid": "mwdg-1-1-0-file-p-000",
           "profile-name": "file-profile-1-0:PROFILE_NAME_TYPE_FILE_PROFILE",
           "file-profile-1-0:file-profile-pac": {
@@ -231,7 +250,7 @@
               "file-description": "Authorization key for OpenDayLight"
             },
             "file-profile-configuration": {
-              "file-name": "encrypted-odl-key.json",
+              "file-path": "encrypted-odl-key.json",
               "operation": "file-profile-1-0:OPERATION_TYPE_READ_ONLY"
             }
           }
@@ -242,6 +261,7 @@
           "integer-profile-1-0:integer-profile-pac": {
             "integer-profile-capability": {
               "integer-name": "responseTimeout",
+              "purpose": "Timeout for receiving the response from the Controller",
               "unit": "second",
               "minimum": 5,
               "maximum": 2000
@@ -257,6 +277,7 @@
           "integer-profile-1-0:integer-profile-pac": {
             "integer-profile-capability": {
               "integer-name": "deviceListSyncPeriod",
+              "purpose": "Time period between the sync of MWDG deviceList with list of connected devices on the Controller.",
               "unit": "hour",
               "minimum": 1,
               "maximum": 72

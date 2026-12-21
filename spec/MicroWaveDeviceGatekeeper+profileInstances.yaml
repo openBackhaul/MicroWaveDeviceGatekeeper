@@ -6,6 +6,7 @@ profile-instances:
       operation-name: '/v1/start-application-in-generic-representation'
       label: 'Inform about Application'
       display-in-new-browser-window: false
+      input-value-list: []
     configuration:
       consequent-operation-reference: '/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-op-s-bs-002/layer-protocol=0/operation-server-interface-1-0:operation-server-interface-pac/operation-server-interface-capability/operation-name'
 
@@ -15,6 +16,7 @@ profile-instances:
       operation-name: '/v1/inform-about-application-in-generic-representation'
       label: 'Release History'
       display-in-new-browser-window: false
+      input-value-list: []
     configuration:
       consequent-operation-reference: '/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-op-s-bs-004/layer-protocol=0/operation-server-interface-1-0:operation-server-interface-pac/operation-server-interface-capability/operation-name'
 
@@ -24,6 +26,7 @@ profile-instances:
       operation-name: '/v1/inform-about-application-in-generic-representation'
       label: 'API Documentation'
       display-in-new-browser-window: true
+      input-value-list: []
     configuration:
       consequent-operation-reference: '/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-op-s-bs-005/layer-protocol=0/operation-server-interface-1-0:operation-server-interface-pac/operation-server-interface-capability/operation-name'
 
@@ -117,20 +120,30 @@ profile-instances:
     configuration:
       value-reference: '/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-http-s-000/layer-protocol=0/http-server-interface-1-0:http-server-interface-pac/http-server-interface-capability/release-list=1/changes'
 
+  - profile-name: 'GenericResponseProfile'
+    uuid: 'mwdg-1-1-0-response-p-009'
+    capability:
+      operation-name: '/v1/inform-about-release-history-in-generic-representation'
+      field-name-reference: '/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-http-s-000/layer-protocol=0/http-server-interface-1-0:http-server-interface-pac/http-server-interface-capability/release-list=2/release-number'
+      description: 'Represents the third entry in the list of releases'
+      datatype: string
+    configuration:
+      value-reference: '/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-http-s-000/layer-protocol=0/http-server-interface-1-0:http-server-interface-pac/http-server-interface-capability/release-list=2/changes'
+
   - profile-name: 'FileProfile'
     uuid: 'mwdg-1-1-0-file-p-000'
     capability:
       file-identifier: 'EncryptedOdlKey'
       file-description: 'Authorization key for OpenDayLight'
     configuration:
-      file-name: 'encrypted-odl-key.json'
+      file-path: 'encrypted-odl-key.json'
       operation: 'read'
 
   - profile-name: 'IntegerProfile'
     uuid: 'mwdg-1-1-0-integer-p-001'
     capability:
       integer-name: 'responseTimeout'
-      # description: 'Timeout for receiving the response from the Controller'
+      purpose: 'Timeout for receiving the response from the Controller'
       unit: 'second'
       minimum: 5
       maximum: 2000
@@ -141,7 +154,7 @@ profile-instances:
     uuid: 'mwdg-1-1-0-integer-p-003'
     capability:
       integer-name: 'deviceListSyncPeriod'
-      # description: 'Time period between the sync of MWDG deviceList with list of connected devices on the Controller.'
+      purpose: 'Time period between the sync of MWDG deviceList with list of connected devices on the Controller.'
       unit: 'hour'
       minimum: 1
       maximum: 72
