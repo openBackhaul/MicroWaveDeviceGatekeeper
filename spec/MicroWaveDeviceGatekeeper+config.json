@@ -1167,7 +1167,7 @@
               "http-server-interface-capability": {
                 "application-name": "MicroWaveDeviceGatekeeper",
                 "release-number": "1.1.0",
-                "application-purpose": "Allows writing into devices that are connected to the Controller",
+                "application-purpose": "",
                 "data-update-period": "http-server-interface-1-0:DATA_UPDATE_PERIOD_TYPE_REAL_TIME",
                 "owner-name": "Thorsten Heinze",
                 "owner-email-address": "Thorsten.Heinze@telefonica.com",

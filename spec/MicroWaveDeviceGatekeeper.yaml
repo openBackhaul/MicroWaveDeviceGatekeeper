@@ -2,6 +2,12 @@
 info:
   title: MicroWaveDeviceGatekeeper
   version: 1.1.0
+  description: Allows writing into devices that are connected to the Controller
+  contact:
+    name: Thorsten Heinze
+    url: https://github.com/openBackhaul/MicroWaveDeviceGatekeeper
+    email: Thorsten.Heinze@telefonica.com
+  x-api-id: u-1792-sdn-microwave-dpmdp
 
 x-gui-paths:
 ########################################################################################################################
