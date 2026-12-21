@@ -62,68 +62,88 @@ servers:
         # receivers for notifications from NotificationProxy
         - operation-name: /v1/regard-controller-attribute-value-change
           uuid: mwdg-1-1-0-op-s-is-000
+          operation-key: n.a.
 
         # ordinary services
         - operation-name: /v1/provide-list-of-connected-devices
           uuid: mwdg-1-1-0-op-s-is-010
+          operation-key: n.a.
 
         # 100 ControlConstruct
         - operation-name: /core-model-1-4:network-control-domain=live/control-construct={mountName}/equipment-augment-1-0:control-construct-pac/external-label
           uuid: mwdg-1-1-0-op-s-is-101
+          operation-key: n.a.
 
         # 200 LTP
         - operation-name: /core-model-1-4:network-control-domain=live/control-construct={mountName}/logical-termination-point={uuid}/ltp-augment-1-0:ltp-augment-pac/external-label
           uuid: mwdg-1-1-0-op-s-is-201
+          operation-key: n.a.
 
         # 210 AirInterface
         - operation-name: /core-model-1-4:network-control-domain=live/control-construct={mountName}/logical-termination-point={uuid}/layer-protocol={localId}/air-interface-2-0:air-interface-pac/air-interface-configuration/transmitter-is-on
           uuid: mwdg-1-1-0-op-s-is-211
+          operation-key: n.a.
         - operation-name: /core-model-1-4:network-control-domain=live/control-construct={mountName}/logical-termination-point={uuid}/layer-protocol={localId}/air-interface-2-0:air-interface-pac/air-interface-configuration/performance-monitoring-is-on
           uuid: mwdg-1-1-0-op-s-is-239
+          operation-key: n.a.
 
         # 240 EthernetContainer
         - operation-name: /core-model-1-4:network-control-domain=live/control-construct={mountName}/logical-termination-point={uuid}/layer-protocol={localId}/ethernet-container-2-0:ethernet-container-pac/ethernet-container-configuration/performance-monitoring-is-on
           uuid: mwdg-1-1-0-op-s-is-259
+          operation-key: n.a.
 
         # 260 HybridMicrowaveStructure
         - operation-name: /core-model-1-4:network-control-domain=live/control-construct={mountName}/logical-termination-point={uuid}/layer-protocol={localId}/hybrid-mw-structure-2-0:hybrid-mw-structure-pac/hybrid-mw-structure-configuration/performance-monitoring-is-on
           uuid: mwdg-1-1-0-op-s-is-269
+          operation-key: n.a.
 
         # 270 MacInterface
         - operation-name: /core-model-1-4:network-control-domain=live/control-construct={mountName}/mac-fd-1-0:provide-learned-mac-addresses
           uuid: mwdg-1-1-0-op-s-is-270
+          operation-key: n.a.
 
         # 290 PureEthernetStructure
         - operation-name: /core-model-1-4:network-control-domain=live/control-construct={mountName}/logical-termination-point={uuid}/layer-protocol={localId}/pure-ethernet-structure-2-0:pure-ethernet-structure-pac/pure-ethernet-structure-configuration/performance-monitoring-is-on
           uuid: mwdg-1-1-0-op-s-is-299
+          operation-key: n.a.
 
         # 300 VlanInterface
 
         # 330 WireInterface
         - operation-name: /core-model-1-4:network-control-domain=live/control-construct={mountName}/logical-termination-point={uuid}/layer-protocol={localId}/wire-interface-2-0:wire-interface-pac/wire-interface-configuration/performance-monitoring-is-on
           uuid: mwdg-1-1-0-op-s-is-359
+          operation-key: n.a.
 
         ## 450 BackupAndRestore RPCs
         - operation-name: /{controllerInternalPathToMountPointForRpcs}/node={mountName}/yang-ext:mount/backup-and-restore-1-0:backup-system
           uuid: mwdg-1-1-0-op-s-is-450
+          operation-key: n.a.
 
         - operation-name: /{controllerInternalPathToMountPointForRpcs}/node={mountName}/yang-ext:mount/backup-and-restore-1-0:restore-system
           uuid: mwdg-1-1-0-op-s-is-451
+          operation-key: n.a.
 
         - operation-name: /{controllerInternalPathToMountPointForRpcs}/node={mountName}/yang-ext:mount/backup-and-restore-1-0:apply-restored-configuration
           uuid: mwdg-1-1-0-op-s-is-452
+          operation-key: n.a.
 
         - operation-name: /{controllerInternalPathToMountPointForRpcs}/node={mountName}/yang-ext:mount/backup-and-restore-1-0:confirm-restoration
           uuid: mwdg-1-1-0-op-s-is-453
+          operation-key: n.a.
 
         - operation-name: /{controllerInternalPathToMountPointForRpcs}/node={mountName}/yang-ext:mount/backup-and-restore-1-0:abort-backup-operation
           uuid: mwdg-1-1-0-op-s-is-454
+          operation-key: n.a.
 
         - operation-name: /{controllerInternalPathToMountPointForRpcs}/node={mountName}/yang-ext:mount/backup-and-restore-1-0:abort-restore-operation
           uuid: mwdg-1-1-0-op-s-is-455
+          operation-key: n.a.
 
         - operation-name: /{controllerInternalPathToMountPointForRpcs}/node={mountName}/yang-ext:mount/backup-and-restore-1-0:roll-back-operation
           uuid: mwdg-1-1-0-op-s-is-456
+          operation-key: n.a.
+
+      # TODO: put paths for config attributes
 
 
   http-server:
