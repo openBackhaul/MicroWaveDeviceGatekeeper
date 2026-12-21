@@ -102,6 +102,30 @@ servers:
         # 330 WireInterface
         - operation-name: /core-model-1-4:network-control-domain=live/control-construct={mountName}/logical-termination-point={uuid}/layer-protocol={localId}/wire-interface-2-0:wire-interface-pac/wire-interface-configuration/performance-monitoring-is-on
           uuid: mwdg-1-1-0-op-s-is-359
+
+        ## 450 BackupAndRestore RPCs
+        - operation-name: /{controllerInternalPathToMountPointForRpcs}/node={mountName}/yang-ext:mount/backup-and-restore-1-0:backup-system
+          uuid: mwdg-1-1-0-op-s-is-450
+
+        - operation-name: /{controllerInternalPathToMountPointForRpcs}/node={mountName}/yang-ext:mount/backup-and-restore-1-0:restore-system
+          uuid: mwdg-1-1-0-op-s-is-451
+
+        - operation-name: /{controllerInternalPathToMountPointForRpcs}/node={mountName}/yang-ext:mount/backup-and-restore-1-0:apply-restored-configuration
+          uuid: mwdg-1-1-0-op-s-is-452
+
+        - operation-name: /{controllerInternalPathToMountPointForRpcs}/node={mountName}/yang-ext:mount/backup-and-restore-1-0:confirm-restoration
+          uuid: mwdg-1-1-0-op-s-is-453
+
+        - operation-name: /{controllerInternalPathToMountPointForRpcs}/node={mountName}/yang-ext:mount/backup-and-restore-1-0:abort-backup-operation
+          uuid: mwdg-1-1-0-op-s-is-454
+
+        - operation-name: /{controllerInternalPathToMountPointForRpcs}/node={mountName}/yang-ext:mount/backup-and-restore-1-0:abort-restore-operation
+          uuid: mwdg-1-1-0-op-s-is-455
+
+        - operation-name: /{controllerInternalPathToMountPointForRpcs}/node={mountName}/yang-ext:mount/backup-and-restore-1-0:roll-back-operation
+          uuid: mwdg-1-1-0-op-s-is-456
+
+
   http-server:
     own-application-name: MicroWaveDeviceGatekeeper
     own-release-number: 1.1.0
