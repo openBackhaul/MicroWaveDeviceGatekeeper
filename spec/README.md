@@ -21,6 +21,13 @@
 
 ### Latest Update  
 
+**1.1.0**  
+This release updates the MWDG for functionality required by BackupAndRestore.  
+
+Details are found in [v1.1.0_spec](https://github.com/openBackhaul/MicroWaveDeviceGatekeeper/milestone/3).  
+
+
+**1.0.2**  
 The v1.0.2 release adds the following specification changes:  
 - update the specification to use the new ApplicationPattern release 2.1.2  
 - operation client update for NP to the latest NP spec version 1.0.2  
