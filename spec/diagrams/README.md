@@ -19,3 +19,6 @@
 ![PutToLiveRessource](./1xy_PutToLiveRessourcePath.png)  
 .  
 .  
+![RpcToLivePath](./1xz_RpcToLivePath.png)  
+.  
+.  
