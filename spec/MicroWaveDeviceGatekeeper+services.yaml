@@ -15,6 +15,7 @@ servers:
           uuid: mwdg-1-1-0-op-s-bm-004
         - operation-name: /v1/inquire-oam-request-approvals
           uuid: mwdg-1-1-0-op-s-bm-005
+          life-cycle-state: deprecated
         - operation-name: /v1/update-client
           uuid: mwdg-1-1-0-op-s-bm-007
         - operation-name: /v1/list-ltps-and-fcs
@@ -31,6 +32,7 @@ servers:
           uuid: mwdg-1-1-0-op-s-bm-013
         - operation-name: /v1/inform-about-preceding-release
           uuid: mwdg-1-1-0-op-s-bm-014
+          operation-key: n.a.
         - operation-name: /v1/update-client-of-subsequent-release
           uuid: mwdg-1-1-0-op-s-bm-015
       individual:
@@ -40,16 +42,22 @@ servers:
       basic:
         - operation-name: /v1/start-application-in-generic-representation
           uuid: mwdg-1-1-0-op-s-bs-000
+          operation-key: n.a.
         - operation-name: /v1/inform-about-application
           uuid: mwdg-1-1-0-op-s-bs-001
+          operation-key: n.a.
         - operation-name: /v1/inform-about-application-in-generic-representation
           uuid: mwdg-1-1-0-op-s-bs-002
+          operation-key: n.a.
         - operation-name: /v1/inform-about-release-history
           uuid: mwdg-1-1-0-op-s-bs-003
+          operation-key: n.a.
         - operation-name: /v1/inform-about-release-history-in-generic-representation
           uuid: mwdg-1-1-0-op-s-bs-004
+          operation-key: n.a.
         - operation-name: /docs
           uuid: mwdg-1-1-0-op-s-bs-005
+          operation-key: n.a.
       individual:
         # receivers for notifications from NotificationProxy
         - operation-name: /v1/regard-controller-attribute-value-change
@@ -98,6 +106,19 @@ servers:
     own-application-name: MicroWaveDeviceGatekeeper
     own-release-number: 1.1.0
     uuid: mwdg-1-1-0-http-s-000
+    application-purpose: Allows writing into devices that are connected to the Controller
+    owner-name: Thorsten Heinze
+    owner-email-address: Thorsten.Heinze@telefonica.com
+    release-list:
+      - release-number: 1.0.0
+        release-date: 23.11.2023
+        changes: Initial version
+      - release-number: 1.0.2
+        release-date: 29.10.2024
+        changes: Update to appPattern v2.1.2
+      - release-number: 1.1.0
+        release-date: 31.01.2027
+        changes: Adds functionality for BackupAndRestore
   tcp-server:
     - description: Without TLS layer
       local-protocol: http
@@ -156,8 +177,9 @@ clients:
     operation-clients:
       own-oam:
         basic:
-          - operation-name: /v1/register-application
+          - operation-name: /v2/register-application
             uuid: mwdg-1-1-0-op-c-bm-ro-2-1-2-000
+            operation-key: n.a
           - operation-name: /v1/relay-server-replacement
             uuid: mwdg-1-1-0-op-c-bm-ro-2-1-2-001
           - operation-name: /v1/deregister-application
@@ -198,11 +220,12 @@ clients:
     operation-clients:
       own-oam:
         basic:
-          - operation-name: /v1/record-service-request
-            uuid: mwdg-1-1-0-op-c-bs-eatl-2-1-2-000
         individual:
       service:
         basic:
+          - operation-name: /v1/record-service-request
+            uuid: mwdg-1-1-0-op-c-bs-eatl-2-1-2-000
+            detailed-logging-is-on: false
         individual:
 
   - http-client:
@@ -217,11 +240,11 @@ clients:
     operation-clients:
       own-oam:
         basic:
-          - operation-name: /v1/record-oam-request
-            uuid: mwdg-1-1-0-op-c-bs-ol-2-1-2-000
         individual:
       service:
         basic:
+          - operation-name: /v1/record-oam-request
+            uuid: mwdg-1-1-0-op-c-bs-ol-2-1-2-000
         individual:
 
   - http-client:
@@ -236,11 +259,11 @@ clients:
     operation-clients:
       own-oam:
         basic:
-          - operation-name: /v1/approve-basic-auth-request
-            uuid: mwdg-1-1-0-op-c-bs-aa-2-1-2-000
         individual:
       service:
         basic:
+          - operation-name: /v1/approve-basic-auth-request
+            uuid: mwdg-1-1-0-op-c-bs-aa-2-1-2-000
         individual:
 
   - http-client:
