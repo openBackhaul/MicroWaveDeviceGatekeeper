@@ -10,7 +10,7 @@ profiles:
           unit: string
       display-in-new-browser-window: boolean
     configuration:
-      request: string
+      consequent-operation-reference: string
 
   - profile-name: 'GenericResponseProfile'
     uuid: '^[a-z]{2,6}-([0-9]+)-([0-9]+)-([0-9]+)-response-p-[0-9]{3}$'
@@ -30,14 +30,14 @@ profiles:
       file-identifier: string
       file-description: string
     configuration:
-      file-name: string
+      file-path: string
       operation: string
 
   - profile-name: 'IntegerProfile'
     uuid: '^[a-z]{2,6}-([0-9]+)-([0-9]+)-([0-9]+)-integer-p-[0-9]{3}$'
     capability:
       integer-name: string
-      description: string
+      purpose: string
       unit: string
       minimum: integer
       maximum: integer
