@@ -106,13 +106,19 @@ servers:
     own-application-name: MicroWaveDeviceGatekeeper
     own-release-number: 1.1.0
     uuid: mwdg-1-1-0-http-s-000
-    application-purpose:
-    owner-name:
-    owner-email-address:
+    application-purpose: Allows writing into devices that are connected to the Controller
+    owner-name: Thorsten Heinze
+    owner-email-address: Thorsten.Heinze@telefonica.com
     release-list:
       - release-number: 1.0.0
-        release-date: 02.01.2025
+        release-date: 23.11.2023
         changes: Initial version
+      - release-number: 1.0.2
+        release-date: 29.10.2024
+        changes: Update to appPattern v2.1.2
+      - release-number: 1.1.0
+        release-date: 31.01.2027
+        changes: Adds functionality for BackupAndRestore
   tcp-server:
     - description: Without TLS layer
       local-protocol: http

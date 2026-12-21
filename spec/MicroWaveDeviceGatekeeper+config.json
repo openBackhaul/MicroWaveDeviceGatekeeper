@@ -1153,21 +1153,21 @@
                 "release-list": [
                   {
                     "local-id": "0",
-                    "release-number": "1.0.2",
+                    "release-number": "1.0.0",
                     "release-date": "23.11.2023",
-                    "changes": "Initial version."
+                    "changes": "Initial version"
                   },
                   {
                     "local-id": "1",
                     "release-number": "1.0.2",
                     "release-date": "29.10.2024",
-                    "changes": "Update to appPattern v2.1.2."
+                    "changes": "Update to appPattern v2.1.2"
                   },
                   {
                     "local-id": "2",
                     "release-number": "1.1.0",
                     "release-date": "31.01.2027",
-                    "changes": "Adds functionality for BackupAndRestore."
+                    "changes": "Adds functionality for BackupAndRestore"
                   }
                 ]
               }
