@@ -288,6 +288,28 @@
           }
         },
         {
+          "profile-name": "IntegerProfile",
+          "uuid": "mwdg-1-1-0-integer-p-004",
+          "capability": {
+            "integer-name": "maxNumberOfParallelRequests",
+            "purpose": "Maximum number of allowed parallel requests"
+          },
+          "configuration": {
+            "integer-value": 5
+          }
+        },
+        {
+          "profile-name": "IntegerProfile",
+          "uuid": "mwdg-1-1-0-integer-p-005",
+          "capability": {
+            "integer-name": "maxNumberOfRequestsPerMinute",
+            "purpose": "Maximum number of allowed requests per minute"
+          },
+          "configuration": {
+            "integer-value": 40
+          }
+        },
+        {
           "uuid": "mwdg-1-1-0-string-p-000",
           "profile-name": "string-profile-1-0:PROFILE_NAME_TYPE_STRING_PROFILE",
           "string-profile-1-0:string-profile-pac": {

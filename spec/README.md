@@ -24,6 +24,10 @@
 **1.1.0**  
 This release updates the MWDG for functionality required by BackupAndRestore.  
 
+- adds 7 RPCs for backup and restore
+- adds PUT paths for configuring related configuration attributes
+- adds throtteling (maximum numbers of parallel requests and requests per minute)
+
 Details are found in [v1.1.0_spec](https://github.com/openBackhaul/MicroWaveDeviceGatekeeper/milestone/3).  
 
 
