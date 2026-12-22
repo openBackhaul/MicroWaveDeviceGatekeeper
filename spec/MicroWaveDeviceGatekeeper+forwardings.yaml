@@ -163,6 +163,20 @@ forwardings:
         uuid: mwdg-1-1-0-op-s-is-299
       - server-name: /core-model-1-4:network-control-domain=live/control-construct={mountName}/logical-termination-point={uuid}/layer-protocol={localId}/wire-interface-2-0:wire-interface-pac/wire-interface-configuration/performance-monitoring-is-on
         uuid: mwdg-1-1-0-op-s-is-359
+      - server-name: /core-model-1-4:network-control-domain=live/control-construct={mountName}/backup-and-restore-1-0:backup-system
+        uuid: mwdg-1-1-0-op-s-is-450
+      - server-name: /core-model-1-4:network-control-domain=live/control-construct={mountName}/backup-and-restore-1-0:restore-system
+        uuid: mwdg-1-1-0-op-s-is-451
+      - server-name: /core-model-1-4:network-control-domain=live/control-construct={mountName}/backup-and-restore-1-0:apply-restored-configuration
+        uuid: mwdg-1-1-0-op-s-is-452
+      - server-name: /core-model-1-4:network-control-domain=live/control-construct={mountName}/backup-and-restore-1-0:confirm-restoration
+        uuid: mwdg-1-1-0-op-s-is-453
+      - server-name: /core-model-1-4:network-control-domain=live/control-construct={mountName}/backup-and-restore-1-0:abort-backup-operation
+        uuid: mwdg-1-1-0-op-s-is-454
+      - server-name: /core-model-1-4:network-control-domain=live/control-construct={mountName}/backup-and-restore-1-0:abort-restore-operation
+        uuid: mwdg-1-1-0-op-s-is-455
+      - server-name: /core-model-1-4:network-control-domain=live/control-construct={mountName}/backup-and-restore-1-0:roll-back-operation
+        uuid: mwdg-1-1-0-op-s-is-456
     consequent-requests:
       - client-name: ExecutionAndTraceLog://v1/record-service-request
         uuid: mwdg-1-1-0-op-c-bs-eatl-2-1-2-000
@@ -629,3 +643,108 @@ forwardings:
     consequent-requests:
       - client-name: OpenDayLight://{controllerInternalPathToMountPoint}/node={mountName}/yang-ext:mount/core-model-1-4:control-construct/logical-termination-point={uuid}/layer-protocol={localId}/wire-interface-2-0:wire-interface-pac/wire-interface-configuration/performance-monitoring-is-on
         uuid: mwdg-1-1-0-op-c-is-odl-4-0-2-359
+
+  - forwarding-name: PromptForBackupSystemCausesBackupSystemBeingExecutedOnDevice
+    uuid: mwdg-1-1-0-op-fc-is-450
+    forwarding-type: InvariantProcessSnippet
+    management-requests:
+      operation-client-update:
+      fc-port-update:
+      fc-port-deletion:
+      operation-client-deletion:
+    initiating-requests:
+      - server-name: /{controllerInternalPathToMountPointForRpcs}/node={mountName}/yang-ext:mount/backup-and-restore-1-0:backup-system
+        uuid: mwdg-1-1-0-op-s-is-450
+    consequent-requests:
+      - client-name: OpenDayLight://{controllerInternalPathToMountPointForRpcs}/node={mountName}/yang-ext:mount/backup-and-restore-1-0:backup-system
+        uuid: mwdg-1-1-0-op-c-is-odl-4-0-2-450
+
+  - forwarding-name: PromptForRestoreSystemCausesRestoreSystemBeingExecutedOnDevice
+    uuid: mwdg-1-1-0-op-fc-is-451
+    forwarding-type: InvariantProcessSnippet
+    management-requests:
+      operation-client-update:
+      fc-port-update:
+      fc-port-deletion:
+      operation-client-deletion:
+    initiating-requests:
+      - server-name: /{controllerInternalPathToMountPointForRpcs}/node={mountName}/yang-ext:mount/backup-and-restore-1-0:restore-system
+        uuid: mwdg-1-1-0-op-s-is-451
+    consequent-requests:
+      - client-name: OpenDayLight://{controllerInternalPathToMountPointForRpcs}/node={mountName}/yang-ext:mount/backup-and-restore-1-0:restore-system
+        uuid: mwdg-1-1-0-op-c-is-odl-4-0-2-451
+
+  - forwarding-name: PromptForApplyRestoredConfigurationCausesRestoredConfigurationBeingAppliedOnDevice
+    uuid: mwdg-1-1-0-op-fc-is-452
+    forwarding-type: InvariantProcessSnippet
+    management-requests:
+      operation-client-update:
+      fc-port-update:
+      fc-port-deletion:
+      operation-client-deletion:
+    initiating-requests:
+      - server-name: /{controllerInternalPathToMountPointForRpcs}/node={mountName}/yang-ext:mount/backup-and-restore-1-0:apply-restored-configuration
+        uuid: mwdg-1-1-0-op-s-is-452
+    consequent-requests:
+      - client-name: OpenDayLight://{controllerInternalPathToMountPointForRpcs}/node={mountName}/yang-ext:mount/backup-and-restore-1-0:apply-restored-configuration
+        uuid: mwdg-1-1-0-op-c-is-odl-4-0-2-452
+
+  - forwarding-name: PromptForConfirmRestorationCausesRestorationBeingConfirmedOnDevice
+    uuid: mwdg-1-1-0-op-fc-is-453
+    forwarding-type: InvariantProcessSnippet
+    management-requests:
+      operation-client-update:
+      fc-port-update:
+      fc-port-deletion:
+      operation-client-deletion:
+    initiating-requests:
+      - server-name: /{controllerInternalPathToMountPointForRpcs}/node={mountName}/yang-ext:mount/backup-and-restore-1-0:confirm-restoration
+        uuid: mwdg-1-1-0-op-s-is-453
+    consequent-requests:
+      - client-name: OpenDayLight://{controllerInternalPathToMountPointForRpcs}/node={mountName}/yang-ext:mount/backup-and-restore-1-0:confirm-restoration
+        uuid: mwdg-1-1-0-op-c-is-odl-4-0-2-453
+
+  - forwarding-name: PromptForAbortBackupOperationCausesBackupOperationBeingAbortedOnDevice
+    uuid: mwdg-1-1-0-op-fc-is-454
+    forwarding-type: InvariantProcessSnippet
+    management-requests:
+      operation-client-update:
+      fc-port-update:
+      fc-port-deletion:
+      operation-client-deletion:
+    initiating-requests:
+      - server-name: /{controllerInternalPathToMountPointForRpcs}/node={mountName}/yang-ext:mount/backup-and-restore-1-0:abort-backup-operation
+        uuid: mwdg-1-1-0-op-s-is-454
+    consequent-requests:
+      - client-name: OpenDayLight://{controllerInternalPathToMountPointForRpcs}/node={mountName}/yang-ext:mount/backup-and-restore-1-0:abort-backup-operation
+        uuid: mwdg-1-1-0-op-c-is-odl-4-0-2-454
+
+  - forwarding-name: PromptForAbortRestoreOperationCausesRestoreOperationBeingAbortedOnDevice
+    uuid: mwdg-1-1-0-op-fc-is-455
+    forwarding-type: InvariantProcessSnippet
+    management-requests:
+      operation-client-update:
+      fc-port-update:
+      fc-port-deletion:
+      operation-client-deletion:
+    initiating-requests:
+      - server-name: /{controllerInternalPathToMountPointForRpcs}/node={mountName}/yang-ext:mount/backup-and-restore-1-0:abort-restore-operation
+        uuid: mwdg-1-1-0-op-s-is-455
+    consequent-requests:
+      - client-name: OpenDayLight://{controllerInternalPathToMountPointForRpcs}/node={mountName}/yang-ext:mount/backup-and-restore-1-0:abort-restore-operation
+        uuid: mwdg-1-1-0-op-c-is-odl-4-0-2-455
+
+  - forwarding-name: PromptForRollBackOperationCausesPreviousConfigurationBeingRestoredOnDevice
+    uuid: mwdg-1-1-0-op-fc-is-456
+    forwarding-type: InvariantProcessSnippet
+    management-requests:
+      operation-client-update:
+      fc-port-update:
+      fc-port-deletion:
+      operation-client-deletion:
+    initiating-requests:
+      - server-name: /{controllerInternalPathToMountPointForRpcs}/node={mountName}/yang-ext:mount/backup-and-restore-1-0:roll-back-operation
+        uuid: mwdg-1-1-0-op-s-is-456
+    consequent-requests:
+      - client-name: OpenDayLight://{controllerInternalPathToMountPointForRpcs}/node={mountName}/yang-ext:mount/backup-and-restore-1-0:roll-back-operation
+        uuid: mwdg-1-1-0-op-c-is-odl-4-0-2-456
