@@ -1,4 +1,4 @@
-﻿openapi: 3.0.0
+openapi: 3.0.0
 info:
   title: MicroWaveDeviceGatekeeper
   version: 1.1.0
@@ -2791,7 +2791,7 @@ paths:
                       from [/core-model-1-4:control-construct/profile-collection/profile=mwdg-1-1-0-string-p-002/string-profile-1-0:string-profile-pac/string-profile-configuration/string-value]'
                     example: 'rests/operations/network-topology:network-topology/topology=topology-netconf'
                 - name: mountName
-                  in: path2
+                  in: path
                   required: true
                   schema:
                     type: string
@@ -2894,6 +2894,276 @@ paths:
                   description: >
                     'The mountName of the device that is addressed by the request
                     from {$request.parameters#mountName}'
+              responses:
+                '204':
+                  description: 'OK'
+                '4XX':
+                  $ref: '#/components/responses/responseForErroredServiceRequests'
+                '500':
+                  $ref: '#/components/responses/responseForErroredServiceRequests'
+                default:
+                  $ref: '#/components/responses/responseForErroredServiceRequests'
+
+  /core-model-1-4:network-control-domain=live/control-construct={mountName}/backup-and-restore-1-0:backup-and-restore-pac/backup-and-restore-configuration/length-of-confirmation-period:
+    parameters:
+      - $ref: '#/components/parameters/user'
+      - $ref: '#/components/parameters/originator'
+      - $ref: '#/components/parameters/x-correlator'
+      - $ref: '#/components/parameters/trace-indicator'
+      - $ref: '#/components/parameters/customer-journey'
+      - $ref: '#/components/parameters/mountName'
+    put:
+      operationId: putLiveBackupAndRestoreLengthOfConfirmationPeriod
+      summary: 'Configures BackupAndRestore LengthOfConfirmationPeriod in live network'
+      tags:
+        - IndividualServices
+      security:
+        - apiKeyAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - backup-and-restore-1-0:length-of-confirmation-period
+              properties:
+                backup-and-restore-1-0:length-of-confirmation-period:
+                  type: integer
+                  description: 'Period of time in seconds in which the confirmRestoration operation must be called to prevent rollback of the restore operation.'
+      responses:
+        '200':
+          description: 'BackupAndRestore LengthOfConfirmationPeriod has been configured in live network'
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - response-code
+                properties:
+                  response-code:
+                    type: integer
+                    description: >
+                      'HTTP response code of the PUT request addressed to the Controller
+                      from {$PutToLiveBackupAndRestoreLengthOfConfirmationPeriodCausesWritingIntoDevice.response.code}'
+                example:
+                  response-code: 204
+          headers:
+            x-correlator:
+              schema:
+                type: string
+                example: '550e8400-e29b-11d4-a716-446655440000'
+              description: 'UUID for the service execution flow that allows to correlate requests and responses. Its value must be identical at the response compared with its corresponding request'
+            exec-time:
+              schema:
+                type: integer
+                example: 1100
+              description: 'Value written by the service provider, reporting the total elapsed time for the execution, including all the additional processing needed to retrieve the data from the backend service. Expressed in milliseconds'
+            backend-time:
+              schema:
+                type: integer
+                example: 850
+              description: 'Value written by the service provider, reporting the elapsed time for data retrieval from the backend (service invocation, database access…). Expressed in milliseconds'
+            life-cycle-state:
+              schema:
+                type: string
+                enum:
+                  - 'EXPERIMENTAL'
+                  - 'OPERATIONAL'
+                  - 'DEPRECATED'
+                  - 'OBSOLETE'
+                  - 'UNKNOWN'
+                  - 'NOT_YET_DEFINED'
+                example: 'EXPERIMENTAL'
+              description: >
+                'Life cycle state of the consumed service
+                find in [/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-op-s-is-470/layer-protocol=0/operation-server-interface-1-0:operation-server-interface-pac/operation-server-interface-configuration/life-cycle-state]'
+        '400':
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+        '401':
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+        '403':
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+        '404':
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+        '429':
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+        '500':
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+        default:
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+      callbacks:
+        PutToLiveBackupAndRestoreLengthOfConfirmationPeriodCausesWritingIntoDevice:
+          url: #[/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-protocol]://[/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-address/ip-address/ipv-4-address or /core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-address/domain-name]:[/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-port][/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-op-c-is-odl-4-0-2-470/layer-protocol=0/operation-client-interface-1-0:operation-client-interface-pac/operation-client-interface-configuration/operation-name]
+            put:
+              parameters:
+                - name: controllerInternalPathToMountPoint
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                    description: >
+                      'Controller internal path to the device mount points
+                      from [/core-model-1-4:control-construct/profile-collection/profile=mwdg-1-1-0-string-p-000/string-profile-1-0:string-profile-pac/string-profile-configuration/string-value]'
+                    example: 'rests/data/network-topology:network-topology/topology=topology-netconf'
+                - name: mountName
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                    example: '222250001'
+                  description: >
+                    'The mountName of the device that is addressed by the request
+                    from {$request.parameters#mountName}'
+              requestBody:
+                required: true
+                content:
+                  application/json:
+                    schema:
+                      type: object
+                      required:
+                        - backup-and-restore-1-0:length-of-confirmation-period
+                      properties:
+                        backup-and-restore-1-0:length-of-confirmation-period:
+                          type: integer
+                          description: >
+                            'Period of time in seconds in which the confirmRestoration operation must be called to prevent rollback of the restore operation.
+                            from {$request.body#backup-and-restore-1-0:length-of-confirmation-period}'
+              responses:
+                '204':
+                  description: 'OK'
+                '4XX':
+                  $ref: '#/components/responses/responseForErroredServiceRequests'
+                '500':
+                  $ref: '#/components/responses/responseForErroredServiceRequests'
+                default:
+                  $ref: '#/components/responses/responseForErroredServiceRequests'
+
+  /core-model-1-4:network-control-domain=live/control-construct={mountName}/backup-and-restore-1-0:backup-and-restore-pac/backup-and-restore-configuration/length-of-validation-period:
+    parameters:
+      - $ref: '#/components/parameters/user'
+      - $ref: '#/components/parameters/originator'
+      - $ref: '#/components/parameters/x-correlator'
+      - $ref: '#/components/parameters/trace-indicator'
+      - $ref: '#/components/parameters/customer-journey'
+      - $ref: '#/components/parameters/mountName'
+    put:
+      operationId: putLiveBackupAndRestoreLengthOfValidationPeriod
+      summary: 'Configures BackupAndRestore LengthOfValidationPeriod in live network'
+      tags:
+        - IndividualServices
+      security:
+        - apiKeyAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - backup-and-restore-1-0:length-of-validation-period
+              properties:
+                backup-and-restore-1-0:length-of-validation-period:
+                  type: integer
+                  description: 'Period of time in seconds within which rollback to the former configuration must be initiated if the backup configuration could not be restored. Must be smaller than LengthOfConfirmationPeriod.'
+      responses:
+        '200':
+          description: 'BackupAndRestore LengthOfValidationPeriod has been configured in live network'
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - response-code
+                properties:
+                  response-code:
+                    type: integer
+                    description: >
+                      'HTTP response code of the PUT request addressed to the Controller
+                      from {$PutToLiveBackupAndRestoreLengthOfValidationPeriodCausesWritingIntoDevice.response.code}'
+                example:
+                  response-code: 204
+          headers:
+            x-correlator:
+              schema:
+                type: string
+                example: '550e8400-e29b-11d4-a716-446655440000'
+              description: 'UUID for the service execution flow that allows to correlate requests and responses. Its value must be identical at the response compared with its corresponding request'
+            exec-time:
+              schema:
+                type: integer
+                example: 1100
+              description: 'Value written by the service provider, reporting the total elapsed time for the execution, including all the additional processing needed to retrieve the data from the backend service. Expressed in milliseconds'
+            backend-time:
+              schema:
+                type: integer
+                example: 850
+              description: 'Value written by the service provider, reporting the elapsed time for data retrieval from the backend (service invocation, database access…). Expressed in milliseconds'
+            life-cycle-state:
+              schema:
+                type: string
+                enum:
+                  - 'EXPERIMENTAL'
+                  - 'OPERATIONAL'
+                  - 'DEPRECATED'
+                  - 'OBSOLETE'
+                  - 'UNKNOWN'
+                  - 'NOT_YET_DEFINED'
+                example: 'EXPERIMENTAL'
+              description: >
+                'Life cycle state of the consumed service
+                find in [/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-op-s-is-471/layer-protocol=0/operation-server-interface-1-0:operation-server-interface-pac/operation-server-interface-configuration/life-cycle-state]'
+        '400':
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+        '401':
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+        '403':
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+        '404':
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+        '429':
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+        '500':
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+        default:
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+      callbacks:
+        PutToLiveBackupAndRestoreLengthOfValidationPeriodCausesWritingIntoDevice:
+          url: #[/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-protocol]://[/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-address/ip-address/ipv-4-address or /core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-address/domain-name]:[/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-port][/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-op-c-is-odl-4-0-2-471/layer-protocol=0/operation-client-interface-1-0:operation-client-interface-pac/operation-client-interface-configuration/operation-name]
+            put:
+              parameters:
+                - name: controllerInternalPathToMountPoint
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                    description: >
+                      'Controller internal path to the device mount points
+                      from [/core-model-1-4:control-construct/profile-collection/profile=mwdg-1-1-0-string-p-000/string-profile-1-0:string-profile-pac/string-profile-configuration/string-value]'
+                    example: 'rests/data/network-topology:network-topology/topology=topology-netconf'
+                - name: mountName
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                    example: '222250001'
+                  description: >
+                    'The mountName of the device that is addressed by the request
+                    from {$request.parameters#mountName}'
+              requestBody:
+                required: true
+                content:
+                  application/json:
+                    schema:
+                      type: object
+                      required:
+                        - backup-and-restore-1-0:length-of-validation-period
+                      properties:
+                        backup-and-restore-1-0:length-of-validation-period:
+                          type: integer
+                          description: >
+                            'Period of time in seconds within which rollback to the former configuration must be initiated if the backup configuration could not be restored. Must be smaller than LengthOfConfirmationPeriod.
+                            from {$request.body#backup-and-restore-1-0:length-of-validation-period}'
               responses:
                 '204':
                   description: 'OK'
