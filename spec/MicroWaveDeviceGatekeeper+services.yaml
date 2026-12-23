@@ -143,8 +143,14 @@ servers:
           uuid: mwdg-1-1-0-op-s-is-456
           operation-key: n.a.
 
-      # TODO: put paths for config attributes
+      # 470: BackupAndRestore configuration
+        - operation-name: /core-model-1-4:network-control-domain=live/control-construct={mountName}/backup-and-restore-1-0:backup-and-restore-pac/backup-and-restore-configuration/length-of-confirmation-period
+          uuid: mwdg-1-1-0-op-s-is-470
+          operation-key: n.a.
 
+        - operation-name: /core-model-1-4:network-control-domain=live/control-construct={mountName}/backup-and-restore-1-0:backup-and-restore-pac/backup-and-restore-configuration/length-of-validation-period
+          uuid: mwdg-1-1-0-op-s-is-471
+          operation-key: n.a.
 
   http-server:
     own-application-name: MicroWaveDeviceGatekeeper
@@ -434,6 +440,13 @@ clients:
             
           - operation-name: /{controllerInternalPathToMountPointForRpcs}/node={mountName}/yang-ext:mount/backup-and-restore-1-0:roll-back-operation
             uuid: mwdg-1-1-0-op-c-is-odl-4-0-2-456
+
+          ## 470 BackupAndRestore config
+          - operation-name: /{controllerInternalPathToMountPoint}/node={mountName}/yang-ext:mount/core-model-1-4:control-construct/backup-and-restore-1-0:backup-and-restore-pac/backup-and-restore-configuration/length-of-confirmation-period
+            uuid: mwdg-1-1-0-op-c-is-odl-4-0-2-470
+
+          - operation-name: /{controllerInternalPathToMountPoint}/node={mountName}/yang-ext:mount/core-model-1-4:control-construct/backup-and-restore-1-0:backup-and-restore-pac/backup-and-restore-configuration/length-of-validation-period
+            uuid: mwdg-1-1-0-op-c-is-odl-4-0-2-471
 
   - http-client:
       application-name: NotificationProxy
