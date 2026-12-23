@@ -2791,7 +2791,7 @@ paths:
                       from [/core-model-1-4:control-construct/profile-collection/profile=mwdg-1-1-0-string-p-002/string-profile-1-0:string-profile-pac/string-profile-configuration/string-value]'
                     example: 'rests/operations/network-topology:network-topology/topology=topology-netconf'
                 - name: mountName
-                  in: path
+                  in: path2
                   required: true
                   schema:
                     type: string
