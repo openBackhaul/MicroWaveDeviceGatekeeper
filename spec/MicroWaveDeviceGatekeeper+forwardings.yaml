@@ -177,6 +177,10 @@ forwardings:
         uuid: mwdg-1-1-0-op-s-is-455
       - server-name: /core-model-1-4:network-control-domain=live/control-construct={mountName}/backup-and-restore-1-0:roll-back-operation
         uuid: mwdg-1-1-0-op-s-is-456
+      - server-name: /core-model-1-4:network-control-domain=live/control-construct={mountName}/backup-and-restore-1-0:backup-and-restore-pac/backup-and-restore-configuration/length-of-confirmation-period
+        uuid: mwdg-1-1-0-op-s-is-470
+      - server-name: /core-model-1-4:network-control-domain=live/control-construct={mountName}/backup-and-restore-1-0:backup-and-restore-pac/backup-and-restore-configuration/length-of-validation-period
+        uuid: mwdg-1-1-0-op-s-is-471
     consequent-requests:
       - client-name: ExecutionAndTraceLog://v1/record-service-request
         uuid: mwdg-1-1-0-op-c-bs-eatl-2-1-2-000
@@ -748,3 +752,33 @@ forwardings:
     consequent-requests:
       - client-name: OpenDayLight://{controllerInternalPathToMountPointForRpcs}/node={mountName}/yang-ext:mount/backup-and-restore-1-0:roll-back-operation
         uuid: mwdg-1-1-0-op-c-is-odl-4-0-2-456
+
+  - forwarding-name: PutToLiveBackupAndRestoreLengthOfConfirmationPeriodCausesWritingIntoDevice
+    uuid: mwdg-1-1-0-op-fc-is-470
+    forwarding-type: InvariantProcessSnippet
+    management-requests:
+      operation-client-update:
+      fc-port-update:
+      fc-port-deletion:
+      operation-client-deletion:
+    initiating-requests:
+      - server-name: /core-model-1-4:network-control-domain=live/control-construct={mountName}/backup-and-restore-1-0:backup-and-restore-pac/backup-and-restore-configuration/length-of-confirmation-period
+        uuid: mwdg-1-1-0-op-s-is-470
+    consequent-requests:
+      - client-name: OpenDayLight://{controllerInternalPathToMountPoint}/node={mountName}/yang-ext:mount/core-model-1-4:control-construct/backup-and-restore-1-0:backup-and-restore-pac/backup-and-restore-configuration/length-of-confirmation-period
+        uuid: mwdg-1-1-0-op-c-is-odl-4-0-2-470
+
+  - forwarding-name: PutToLiveBackupAndRestoreLengthOfValidationPeriodCausesWritingIntoDevice
+    uuid: mwdg-1-1-0-op-fc-is-471
+    forwarding-type: InvariantProcessSnippet
+    management-requests:
+      operation-client-update:
+      fc-port-update:
+      fc-port-deletion:
+      operation-client-deletion:
+    initiating-requests:
+      - server-name: /core-model-1-4:network-control-domain=live/control-construct={mountName}/backup-and-restore-1-0:backup-and-restore-pac/backup-and-restore-configuration/length-of-validation-period
+        uuid: mwdg-1-1-0-op-s-is-471
+    consequent-requests:
+      - client-name: OpenDayLight://{controllerInternalPathToMountPoint}/node={mountName}/yang-ext:mount/core-model-1-4:control-construct/backup-and-restore-1-0:backup-and-restore-pac/backup-and-restore-configuration/length-of-validation-period
+        uuid: mwdg-1-1-0-op-c-is-odl-4-0-2-471

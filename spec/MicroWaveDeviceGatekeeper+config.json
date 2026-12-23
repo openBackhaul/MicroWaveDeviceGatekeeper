@@ -4069,6 +4069,56 @@
                 "logical-termination-point": "mwdg-1-1-0-op-c-is-odl-4-0-2-456"
               }
             ]
+          },
+          {
+            "uuid": "mwdg-1-1-0-op-fc-is-470",
+            "name": [
+              {
+                "value-name": "ForwardingKind",
+                "value": "core-model-1-4:FORWARDING_KIND_TYPE_INVARIANT_PROCESS_SNIPPET"
+              },
+              {
+                "value-name": "ForwardingName",
+                "value": "PutToLiveBackupAndRestoreLengthOfConfirmationPeriodCausesWritingIntoDevice"
+              }
+            ],
+            "fc-port": [
+              {
+                "local-id": "1000",
+                "port-direction": "core-model-1-4:PORT_DIRECTION_TYPE_INPUT",
+                "logical-termination-point": "mwdg-1-1-0-op-s-is-470"
+              },
+              {
+                "local-id": "2000",
+                "port-direction": "core-model-1-4:PORT_DIRECTION_TYPE_OUTPUT",
+                "logical-termination-point": "mwdg-1-1-0-op-c-is-odl-4-0-2-470"
+              }
+            ]
+          },
+          {
+            "uuid": "mwdg-1-1-0-op-fc-is-471",
+            "name": [
+              {
+                "value-name": "ForwardingKind",
+                "value": "core-model-1-4:FORWARDING_KIND_TYPE_INVARIANT_PROCESS_SNIPPET"
+              },
+              {
+                "value-name": "ForwardingName",
+                "value": "PutToLiveBackupAndRestoreLengthOfValidationPeriodCausesWritingIntoDevice"
+              }
+            ],
+            "fc-port": [
+              {
+                "local-id": "1000",
+                "port-direction": "core-model-1-4:PORT_DIRECTION_TYPE_INPUT",
+                "logical-termination-point": "mwdg-1-1-0-op-s-is-471"
+              },
+              {
+                "local-id": "2000",
+                "port-direction": "core-model-1-4:PORT_DIRECTION_TYPE_OUTPUT",
+                "logical-termination-point": "mwdg-1-1-0-op-c-is-odl-4-0-2-471"
+              }
+            ]
           }
         ]
       }
