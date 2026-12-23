@@ -13417,75 +13417,75 @@ paths:
       callbacks:
         PromptForRestoreSystemCausesRestoreSystemBeingExecutedOnDevice:
           url: #[/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-protocol]://[/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-address/ip-address/ipv-4-address or /core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-address/domain-name]:[/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-port][/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-op-c-is-odl-4-0-2-451/layer-protocol=0/operation-client-interface-1-0:operation-client-interface-pac/operation-client-interface-configuration/operation-name]
-          post:
-            parameters:
-              - name: controllerInternalPathToMountPointForRpcs
-                in: path
-                required: true
-                schema:
-                  type: string
-                  description: >
-                    'Controller internal rpc path to the device mount points
-                    from [/core-model-1-4:control-construct/profile-collection/profile=mwdg-1-1-0-string-p-002/string-profile-1-0:string-profile-pac/string-profile-configuration/string-value]'
-                  example: 'rests/operations/network-topology:network-topology/topology=topology-netconf'
-              - name: mountName
-                in: path
-                required: true
-                schema:
-                  type: string
-                  example: '222250001'
-                description: >
-                  'The mountName of the device that is addressed by the request
-                  from {$request.parameters#mountName}'
-            requestBody:
-              required: true
-              content:
-                application/json:
+            post:
+              parameters:
+                - name: controllerInternalPathToMountPointForRpcs
+                  in: path
+                  required: true
                   schema:
-                    type: object
-                    required:
-                      - input
-                    properties:
-                      input:
-                        type: object
-                        required:
-                          - filename
-                          - source-uri
-                        properties:
-                          filename:
-                            type: string
-                            description: >
-                              'Name of the file, which is to be downloaded.
-                              from {$input.requestBody#filename}'
-                          source-uri:
-                            type: string
-                            description: >
-                              'URI specifying the remote-file-path for downloading the backup file. Format: <protocol>://<host>[:port]/path
-                              from {$input.requestBody#source-uri}'
-                          username-at-file-server:
-                            type: string
-                            description: >
-                              'Username to access the file server.
-                              from {$input.requestBody#username-at-file-server}'
-                          password-at-file-server:
-                            type: string
-                            description: >
-                              'Password to access the file server.
-                              from {$input.requestBody#password-at-file-server}'
-                          ssh-key:
-                            type: string
-                            description: >
-                              'Client key for accessing the file server.
-                              from {$input.requestBody#ssh-key}'
-            responses:
-              '204':
-                description: 'OK'
-              '4XX':
-                $ref: '#/components/responses/responseForErroredServiceRequests'
-              '500':
-                $ref: '#/components/responses/responseForErroredServiceRequests'
-              default:
-                $ref: '#/components/responses/responseForErroredServiceRequests'
+                    type: string
+                    description: >
+                      'Controller internal rpc path to the device mount points
+                      from [/core-model-1-4:control-construct/profile-collection/profile=mwdg-1-1-0-string-p-002/string-profile-1-0:string-profile-pac/string-profile-configuration/string-value]'
+                    example: 'rests/operations/network-topology:network-topology/topology=topology-netconf'
+                - name: mountName
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                    example: '222250001'
+                  description: >
+                    'The mountName of the device that is addressed by the request
+                    from {$request.parameters#mountName}'
+              requestBody:
+                required: true
+                content:
+                  application/json:
+                    schema:
+                      type: object
+                      required:
+                        - input
+                      properties:
+                        input:
+                          type: object
+                          required:
+                            - filename
+                            - source-uri
+                          properties:
+                            filename:
+                              type: string
+                              description: >
+                                'Name of the file, which is to be downloaded.
+                                from {$input.requestBody#filename}'
+                            source-uri:
+                              type: string
+                              description: >
+                                'URI specifying the remote-file-path for downloading the backup file. Format: <protocol>://<host>[:port]/path
+                                from {$input.requestBody#source-uri}'
+                            username-at-file-server:
+                              type: string
+                              description: >
+                                'Username to access the file server.
+                                from {$input.requestBody#username-at-file-server}'
+                            password-at-file-server:
+                              type: string
+                              description: >
+                                'Password to access the file server.
+                                from {$input.requestBody#password-at-file-server}'
+                            ssh-key:
+                              type: string
+                              description: >
+                                'Client key for accessing the file server.
+                                from {$input.requestBody#ssh-key}'
+              responses:
+                '204':
+                  description: 'OK'
+                '4XX':
+                  $ref: '#/components/responses/responseForErroredServiceRequests'
+                '500':
+                  $ref: '#/components/responses/responseForErroredServiceRequests'
+                default:
+                  $ref: '#/components/responses/responseForErroredServiceRequests'
 
   /{controllerInternalPathToMountPointForRpcs}/node={mountName}/yang-ext:mount/backup-and-restore-1-0:apply-restored-configuration:
     parameters:
@@ -13552,35 +13552,35 @@ paths:
       callbacks:
         PromptForApplyRestoredConfigurationCausesRestoredConfigurationBeingAppliedOnDevice:
           url: #[/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-protocol]://[/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-address/ip-address/ipv-4-address or /core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-port][/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-op-c-is-odl-4-0-2-452/layer-protocol=0/operation-client-interface-1-0:operation-client-interface-pac/operation-client-interface-configuration/operation-name]
-          post:
-            parameters:
-              - name: controllerInternalPathToMountPointForRpcs
-                in: path
-                required: true
-                schema:
-                  type: string
+            post:
+              parameters:
+                - name: controllerInternalPathToMountPointForRpcs
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                    description: >
+                      'Controller internal rpc path to the device mount points
+                      from [/core-model-1-4:control-construct/profile-collection/profile=mwdg-1-1-0-string-p-002/string-profile-1-0:string-profile-pac/string-profile-configuration/string-value]'
+                    example: 'rests/operations/network-topology:network-topology/topology=topology-netconf'
+                - name: mountName
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                    example: '222250001'
                   description: >
-                    'Controller internal rpc path to the device mount points
-                    from [/core-model-1-4:control-construct/profile-collection/profile=mwdg-1-1-0-string-p-002/string-profile-1-0:string-profile-pac/string-profile-configuration/string-value]'
-                  example: 'rests/operations/network-topology:network-topology/topology=topology-netconf'
-              - name: mountName
-                in: path
-                required: true
-                schema:
-                  type: string
-                  example: '222250001'
-                description: >
-                  'The mountName of the device that is addressed by the request
-                  from {$request.parameters#mountName}'
-            responses:
-              '204':
-                description: 'OK'
-              '4XX':
-                $ref: '#/components/responses/responseForErroredServiceRequests'
-              '500':
-                $ref: '#/components/responses/responseForErroredServiceRequests'
-              default:
-                $ref: '#/components/responses/responseForErroredServiceRequests'
+                    'The mountName of the device that is addressed by the request
+                    from {$request.parameters#mountName}'
+              responses:
+                '204':
+                  description: 'OK'
+                '4XX':
+                  $ref: '#/components/responses/responseForErroredServiceRequests'
+                '500':
+                  $ref: '#/components/responses/responseForErroredServiceRequests'
+                default:
+                  $ref: '#/components/responses/responseForErroredServiceRequests'
 
   /{controllerInternalPathToMountPointForRpcs}/node={mountName}/yang-ext:mount/backup-and-restore-1-0:confirm-restoration:
     parameters:
