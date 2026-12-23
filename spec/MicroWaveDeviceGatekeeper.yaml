@@ -2062,6 +2062,848 @@ paths:
                 default:
                   $ref: '#/components/responses/responseForErroredServiceRequests'
 
+  /{controllerInternalPathToMountPointForRpcs}/node={mountName}/yang-ext:mount/backup-and-restore-1-0:backup-system:
+    parameters:
+      - $ref: '#/components/parameters/user'
+      - $ref: '#/components/parameters/originator'
+      - $ref: '#/components/parameters/x-correlator'
+      - $ref: '#/components/parameters/trace-indicator'
+      - $ref: '#/components/parameters/customer-journey'
+      - $ref: '#/components/parameters/mountName'
+    post:
+      operationId: backupSystem
+      summary: 'Create and upload a backup file containing device configuration'
+      tags:
+        - IndividualServices
+      security:
+        - apiKeyAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - input
+              properties:
+                input:
+                  type: object
+                  required:
+                    - filename
+                    - destination-uri
+                    - force-upload
+                  properties:
+                    filename:
+                      type: string
+                      description: 'Name of the file that is to be created and uploaded towards the SFTP server.'
+                    destination-uri:
+                      type: string
+                      description: 'URI specifying the remote-file-path for uploading the backup file. Format: <protocol>://<host>[:port]/path'
+                    username-at-file-server:
+                      type: string
+                      description: 'Username to access the file server.'
+                    password-at-file-server:
+                      type: string
+                      description: 'Password to access the file server.'
+                    ssh-key:
+                      type: string
+                      description: 'Client key for accessing the file server.'
+                    force-upload:
+                      type: boolean
+                      description: 'File to be overwritten in case already existing on the destination file system.'
+      responses:
+        '200':
+          description: 'Backup operation successfully executed'
+          headers:
+            x-correlator:
+              schema:
+                type: string
+                example: '550e8400-e29b-11d4-a716-446655440000'
+              description: 'UUID for the service execution flow that allows to correlate requests and responses. Its value must be identical at the response compared with its corresponding request'
+            exec-time:
+              schema:
+                type: integer
+                example: 1100
+              description: 'Value written by the service provider, reporting the total elapsed time for the execution, including all the additional processing needed to retrieve the data from the backend service. Expressed in milliseconds'
+            backend-time:
+              schema:
+                type: integer
+                example: 850
+              description: 'Value written by the service provider, reporting the elapsed time for data retrieval from the backend (service invocation, database access…). Expressed in milliseconds'
+            life-cycle-state:
+              schema:
+                type: string
+                enum:
+                  - 'EXPERIMENTAL'
+                  - 'OPERATIONAL'
+                  - 'DEPRECATED'
+                  - 'OBSOLETE'
+                  - 'UNKNOWN'
+                  - 'NOT_YET_DEFINED'
+              example: 'EXPERIMENTAL'
+              description: >
+                'Life cycle state of the consumed service
+                find in [/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-op-s-is-450/layer-protocol=0/operation-server-interface-1-0:operation-server-interface-pac/operation-server-interface-configuration/life-cycle-state]'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  output:
+                    type: object
+                    properties:
+                      applied-destination-uri:
+                        type: string
+                        description: >
+                          'URI applied for creating the backup file. Format: <protocol>://<host>[:port]/path/<filename>,
+                          default: applied URI unknown
+                          from {$PromptForBackupSystemCausesBackupSystemBeingExecutedOnDevice.responses#applied-destination-uri}'
+        '400':
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+        '401':
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+        '403':
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+        '404':
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+        '429':
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+        '500':
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+        default:
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+      callbacks:
+        PromptForBackupSystemCausesBackupSystemBeingExecutedOnDevice:
+          url: #[/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-protocol]://[/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-address/ip-address/ipv-4-address or /core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-address/domain-name]:[/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-port][/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-op-c-is-odl-4-0-2-450/layer-protocol=0/operation-client-interface-1-0:operation-client-interface-pac/operation-client-interface-configuration/operation-name]
+            post:
+              parameters:
+                - name: controllerInternalPathToMountPointForRpcs
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                    description: >
+                      'Controller internal rpc path to the device mount points
+                      from [/core-model-1-4:control-construct/profile-collection/profile=mwdg-1-1-0-string-p-002/string-profile-1-0:string-profile-pac/string-profile-configuration/string-value]'
+                    example: 'rests/operations/network-topology:network-topology/topology=topology-netconf'
+                - name: mountName
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                    example: '222250001'
+                  description: >
+                    'The mountName of the device that is addressed by the request
+                    from {$request.parameters#mountName}'
+              requestBody:
+                required: true
+                content:
+                  application/json:
+                    schema:
+                      type: object
+                      required:
+                        - input
+                      properties:
+                        input:
+                          type: object
+                          required:
+                            - filename
+                            - destination-uri
+                            - force-upload
+                          properties:
+                            filename:
+                              type: string
+                              description: >
+                                'Name of the file that is to be created and uploaded towards the SFTP server.
+                                from {$input.requestBody#filename}'
+                            destination-uri:
+                              type: string
+                              description: >
+                                'URI specifying the remote-file-path for uploading the backup file. Format: <protocol>://<host>[:port]/path
+                                from {$input.requestBody#destination-uri}'
+                            username-at-file-server:
+                              type: string
+                              description: >
+                                'Username to access the file server.
+                                from {$input.requestBody#username-at-file-server}'
+                            password-at-file-server:
+                              type: string
+                              description: >
+                                'Password to access the file server.
+                                from {$input.requestBody#password-at-file-server}'
+                            ssh-key:
+                              type: string
+                              description: >
+                                'Client key for accessing the file server.
+                                from {$input.requestBody#ssh-key}'
+                            force-upload:
+                              type: boolean
+                              description: >
+                                'File to be overwritten in case already existing on the destination file system.
+                                from {$input.requestBody#force-upload}'
+              responses:
+                '200':
+                  description: 'OK'
+                  content:
+                    application/json:
+                      schema:
+                        type: object
+                        properties:
+                          output:
+                            type: object
+                            properties:
+                              applied-destination-uri:
+                                type: string
+                                description: >
+                                  'URI applied for creating the backup file. Format: <protocol>://<host>[:port]/path/<filename>,
+                                  default: applied URI unknown'
+                '4XX':
+                  $ref: '#/components/responses/responseForErroredServiceRequests'
+                '500':
+                  $ref: '#/components/responses/responseForErroredServiceRequests'
+                default:
+                  $ref: '#/components/responses/responseForErroredServiceRequests'
+
+  /{controllerInternalPathToMountPointForRpcs}/node={mountName}/yang-ext:mount/backup-and-restore-1-0:restore-system:
+    parameters:
+      - $ref: '#/components/parameters/user'
+      - $ref: '#/components/parameters/originator'
+      - $ref: '#/components/parameters/x-correlator'
+      - $ref: '#/components/parameters/trace-indicator'
+      - $ref: '#/components/parameters/customer-journey'
+      - $ref: '#/components/parameters/mountName'
+    post:
+      operationId: restoreSystem
+      summary: 'Download and restore device configuration from a backup file'
+      tags:
+        - IndividualServices
+      security:
+        - apiKeyAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - input
+              properties:
+                input:
+                  type: object
+                  required:
+                    - filename
+                    - source-uri
+                  properties:
+                    filename:
+                      type: string
+                      description: 'Name of the file, which is to be downloaded.'
+                    source-uri:
+                      type: string
+                      description: 'URI specifying the remote-file-path for downloading the backup file. Format: <protocol>://<host>[:port]/path'
+                    username-at-file-server:
+                      type: string
+                      description: 'Username to access the file server.'
+                    password-at-file-server:
+                      type: string
+                      description: 'Password to access the file server.'
+                    ssh-key:
+                      type: string
+                      description: 'Client key for accessing the file server.'
+      responses:
+        '204':
+          description: 'Restore operation successfully initiated'
+          headers:
+            x-correlator:
+              schema:
+                type: string
+                example: '550e8400-e29b-11d4-a716-446655440000'
+              description: 'UUID for the service execution flow that allows to correlate requests and responses. Its value must be identical at the response compared with its corresponding request'
+            exec-time:
+              schema:
+                type: integer
+                example: 1100
+              description: 'Value written by the service provider, reporting the total elapsed time for the execution, including all the additional processing needed to retrieve the data from the backend service. Expressed in milliseconds'
+            backend-time:
+              schema:
+                type: integer
+                example: 850
+              description: 'Value written by the service provider, reporting the elapsed time for data retrieval from the backend (service invocation, database access…). Expressed in milliseconds'
+            life-cycle-state:
+              schema:
+                type: string
+                enum:
+                  - 'EXPERIMENTAL'
+                  - 'OPERATIONAL'
+                  - 'DEPRECATED'
+                  - 'OBSOLETE'
+                  - 'UNKNOWN'
+                  - 'NOT_YET_DEFINED'
+                example: 'EXPERIMENTAL'
+              description: >
+                'Life cycle state of the consumed service
+                find in [/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-op-s-is-451/layer-protocol=0/operation-server-interface-1-0:operation-server-interface-pac/operation-server-interface-configuration/life-cycle-state]'
+        '400':
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+        '401':
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+        '403':
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+        '404':
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+        '429':
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+        '500':
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+        default:
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+      callbacks:
+        PromptForRestoreSystemCausesRestoreSystemBeingExecutedOnDevice:
+          url: #[/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-protocol]://[/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-address/ip-address/ipv-4-address or /core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-address/domain-name]:[/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-port][/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-op-c-is-odl-4-0-2-451/layer-protocol=0/operation-client-interface-1-0:operation-client-interface-pac/operation-client-interface-configuration/operation-name]
+            post:
+              parameters:
+                - name: controllerInternalPathToMountPointForRpcs
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                    description: >
+                      'Controller internal rpc path to the device mount points
+                      from [/core-model-1-4:control-construct/profile-collection/profile=mwdg-1-1-0-string-p-002/string-profile-1-0:string-profile-pac/string-profile-configuration/string-value]'
+                    example: 'rests/operations/network-topology:network-topology/topology=topology-netconf'
+                - name: mountName
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                    example: '222250001'
+                  description: >
+                    'The mountName of the device that is addressed by the request
+                    from {$request.parameters#mountName}'
+              requestBody:
+                required: true
+                content:
+                  application/json:
+                    schema:
+                      type: object
+                      required:
+                        - input
+                      properties:
+                        input:
+                          type: object
+                          required:
+                            - filename
+                            - source-uri
+                          properties:
+                            filename:
+                              type: string
+                              description: >
+                                'Name of the file, which is to be downloaded.
+                                from {$input.requestBody#filename}'
+                            source-uri:
+                              type: string
+                              description: >
+                                'URI specifying the remote-file-path for downloading the backup file. Format: <protocol>://<host>[:port]/path
+                                from {$input.requestBody#source-uri}'
+                            username-at-file-server:
+                              type: string
+                              description: >
+                                'Username to access the file server.
+                                from {$input.requestBody#username-at-file-server}'
+                            password-at-file-server:
+                              type: string
+                              description: >
+                                'Password to access the file server.
+                                from {$input.requestBody#password-at-file-server}'
+                            ssh-key:
+                              type: string
+                              description: >
+                                'Client key for accessing the file server.
+                                from {$input.requestBody#ssh-key}'
+              responses:
+                '204':
+                  description: 'OK'
+                '4XX':
+                  $ref: '#/components/responses/responseForErroredServiceRequests'
+                '500':
+                  $ref: '#/components/responses/responseForErroredServiceRequests'
+                default:
+                  $ref: '#/components/responses/responseForErroredServiceRequests'
+
+  /{controllerInternalPathToMountPointForRpcs}/node={mountName}/yang-ext:mount/backup-and-restore-1-0:apply-restored-configuration:
+    parameters:
+      - $ref: '#/components/parameters/user'
+      - $ref: '#/components/parameters/originator'
+      - $ref: '#/components/parameters/x-correlator'
+      - $ref: '#/components/parameters/trace-indicator'
+      - $ref: '#/components/parameters/customer-journey'
+      - $ref: '#/components/parameters/mountName'
+    post:
+      operationId: applyRestoredConfiguration
+      summary: 'Activate restored device configuration'
+      tags:
+        - IndividualServices
+      security:
+        - apiKeyAuth: []
+      responses:
+        '204':
+          description: 'Restored configuration successfully activated'
+          headers:
+            x-correlator:
+              schema:
+                type: string
+                example: '550e8400-e29b-11d4-a716-446655440000'
+              description: 'UUID for the service execution flow that allows to correlate requests and responses. Its value must be identical at the response compared with its corresponding request'
+            exec-time:
+              schema:
+                type: integer
+                example: 1100
+              description: 'Value written by the service provider, reporting the total elapsed time for the execution, including all the additional processing needed to retrieve the data from the backend service. Expressed in milliseconds'
+            backend-time:
+              schema:
+                type: integer
+                example: 850
+              description: 'Value written by the service provider, reporting the elapsed time for data retrieval from the backend (service invocation, database access…). Expressed in milliseconds'
+            life-cycle-state:
+              schema:
+                type: string
+                enum:
+                  - 'EXPERIMENTAL'
+                  - 'OPERATIONAL'
+                  - 'DEPRECATED'
+                  - 'OBSOLETE'
+                  - 'UNKNOWN'
+                  - 'NOT_YET_DEFINED'
+                example: 'EXPERIMENTAL'
+              description: >
+                'Life cycle state of the consumed service
+                find in [/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-op-s-is-452/layer-protocol=0/operation-server-interface-1-0:operation-server-interface-pac/operation-server-interface-configuration/life-cycle-state]'
+        '400':
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+        '401':
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+        '403':
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+        '404':
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+        '429':
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+        '500':
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+        default:
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+      callbacks:
+        PromptForApplyRestoredConfigurationCausesRestoredConfigurationBeingAppliedOnDevice:
+          url: #[/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-protocol]://[/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-address/ip-address/ipv-4-address or /core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-port][/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-op-c-is-odl-4-0-2-452/layer-protocol=0/operation-client-interface-1-0:operation-client-interface-pac/operation-client-interface-configuration/operation-name]
+            post:
+              parameters:
+                - name: controllerInternalPathToMountPointForRpcs
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                    description: >
+                      'Controller internal rpc path to the device mount points
+                      from [/core-model-1-4:control-construct/profile-collection/profile=mwdg-1-1-0-string-p-002/string-profile-1-0:string-profile-pac/string-profile-configuration/string-value]'
+                    example: 'rests/operations/network-topology:network-topology/topology=topology-netconf'
+                - name: mountName
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                    example: '222250001'
+                  description: >
+                    'The mountName of the device that is addressed by the request
+                    from {$request.parameters#mountName}'
+              responses:
+                '204':
+                  description: 'OK'
+                '4XX':
+                  $ref: '#/components/responses/responseForErroredServiceRequests'
+                '500':
+                  $ref: '#/components/responses/responseForErroredServiceRequests'
+                default:
+                  $ref: '#/components/responses/responseForErroredServiceRequests'
+
+  /{controllerInternalPathToMountPointForRpcs}/node={mountName}/yang-ext:mount/backup-and-restore-1-0:confirm-restoration:
+    parameters:
+      - $ref: '#/components/parameters/user'
+      - $ref: '#/components/parameters/originator'
+      - $ref: '#/components/parameters/x-correlator'
+      - $ref: '#/components/parameters/trace-indicator'
+      - $ref: '#/components/parameters/customer-journey'
+      - $ref: '#/components/parameters/mountName'
+    post:
+      operationId: confirmRestoration
+      summary: 'Confirm successful restoration of device configuration'
+      tags:
+        - IndividualServices
+      security:
+        - apiKeyAuth: []
+      responses:
+        '204':
+          description: 'Restoration successfully confirmed'
+          headers:
+            x-correlator:
+              schema:
+                type: string
+                example: '550e8400-e29b-11d4-a716-446655440000'
+              description: 'UUID for the service execution flow that allows to correlate requests and responses. Its value must be identical at the response compared with its corresponding request'
+            exec-time:
+              schema:
+                type: integer
+                example: 1100
+              description: 'Value written by the service provider, reporting the total elapsed time for the execution, including all the additional processing needed to retrieve the data from the backend service. Expressed in milliseconds'
+            backend-time:
+              schema:
+                type: integer
+                example: 850
+              description: 'Value written by the service provider, reporting the elapsed time for data retrieval from the backend (service invocation, database access…). Expressed in milliseconds'
+            life-cycle-state:
+              schema:
+                type: string
+                enum:
+                  - 'EXPERIMENTAL'
+                  - 'OPERATIONAL'
+                  - 'DEPRECATED'
+                  - 'OBSOLETE'
+                  - 'UNKNOWN'
+                  - 'NOT_YET_DEFINED'
+                example: 'EXPERIMENTAL'
+              description: >
+                'Life cycle state of the consumed service
+                find in [/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-op-s-is-453/layer-protocol=0/operation-server-interface-1-0:operation-server-interface-pac/operation-server-interface-configuration/life-cycle-state]'
+        '400':
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+        '401':
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+        '403':
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+        '404':
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+        '429':
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+        '500':
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+        default:
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+      callbacks:
+        PromptForConfirmRestorationCausesRestorationBeingConfirmedOnDevice:
+          url: #[/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-protocol]://[/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-address/ip-address/ipv-4-address or /core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-address/domain-name]:[/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-port][/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-op-c-is-odl-4-0-2-453/layer-protocol=0/operation-client-interface-1-0:operation-client-interface-pac/operation-client-interface-configuration/operation-name]
+            post:
+              parameters:
+                - name: controllerInternalPathToMountPointForRpcs
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                    description: >
+                      'Controller internal rpc path to the device mount points
+                      from [/core-model-1-4:control-construct/profile-collection/profile=mwdg-1-1-0-string-p-002/string-profile-1-0:string-profile-pac/string-profile-configuration/string-value]'
+                    example: 'rests/operations/network-topology:network-topology/topology=topology-netconf'
+                - name: mountName
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                    example: '222250001'
+                  description: >
+                    'The mountName of the device that is addressed by the request
+                    from {$request.parameters#mountName}'
+              responses:
+                '204':
+                  description: 'OK'
+                '4XX':
+                  $ref: '#/components/responses/responseForErroredServiceRequests'
+                '500':
+                  $ref: '#/components/responses/responseForErroredServiceRequests'
+                default:
+                  $ref: '#/components/responses/responseForErroredServiceRequests'
+
+  /{controllerInternalPathToMountPointForRpcs}/node={mountName}/yang-ext:mount/backup-and-restore-1-0:abort-backup-operation:
+    parameters:
+      - $ref: '#/components/parameters/user'
+      - $ref: '#/components/parameters/originator'
+      - $ref: '#/components/parameters/x-correlator'
+      - $ref: '#/components/parameters/trace-indicator'
+      - $ref: '#/components/parameters/customer-journey'
+      - $ref: '#/components/parameters/mountName'
+    post:
+      operationId: abortBackupOperation
+      summary: 'Abort ongoing backup operation'
+      tags:
+        - IndividualServices
+      security:
+        - apiKeyAuth: []
+      responses:
+        '204':
+          description: 'Backup operation successfully aborted'
+          headers:
+            x-correlator:
+              schema:
+                type: string
+                example: '550e8400-e29b-11d4-a716-446655440000'
+              description: 'UUID for the service execution flow that allows to correlate requests and responses. Its value must be identical at the response compared with its corresponding request'
+            exec-time:
+              schema:
+                type: integer
+                example: 1100
+              description: 'Value written by the service provider, reporting the total elapsed time for the execution, including all the additional processing needed to retrieve the data from the backend service. Expressed in milliseconds'
+            backend-time:
+              schema:
+                type: integer
+                example: 850
+              description: 'Value written by the service provider, reporting the elapsed time for data retrieval from the backend (service invocation, database access…). Expressed in milliseconds'
+            life-cycle-state:
+              schema:
+                type: string
+                enum:
+                  - 'EXPERIMENTAL'
+                  - 'OPERATIONAL'
+                  - 'DEPRECATED'
+                  - 'OBSOLETE'
+                  - 'UNKNOWN'
+                  - 'NOT_YET_DEFINED'
+                example: 'EXPERIMENTAL'
+              description: >
+                'Life cycle state of the consumed service
+                find in [/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-op-s-is-454/layer-protocol=0/operation-server-interface-1-0:operation-server-interface-pac/operation-server-interface-configuration/life-cycle-state]'
+        '400':
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+        '401':
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+        '403':
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+        '404':
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+        '429':
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+        '500':
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+        default:
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+      callbacks:
+        PromptForAbortBackupOperationCausesBackupOperationBeingAbortedOnDevice:
+          url: #[/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-protocol]://[/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-address/ip-address/ipv-4-address or /core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-address/domain-name]:[/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-port][/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-op-c-is-odl-4-0-2-454/layer-protocol=0/operation-client-interface-1-0:operation-client-interface-pac/operation-client-interface-configuration/operation-name]
+            post:
+              parameters:
+                - name: controllerInternalPathToMountPointForRpcs
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                    description: >
+                      'Controller internal rpc path to the device mount points
+                      from [/core-model-1-4:control-construct/profile-collection/profile=mwdg-1-1-0-string-p-002/string-profile-1-0:string-profile-pac/string-profile-configuration/string-value]'
+                    example: 'rests/operations/network-topology:network-topology/topology=topology-netconf'
+                - name: mountName
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                    example: '222250001'
+                  description: >
+                    'The mountName of the device that is addressed by the request
+                    from {$request.parameters#mountName}'
+              responses:
+                '204':
+                  description: 'OK'
+                '4XX':
+                  $ref: '#/components/responses/responseForErroredServiceRequests'
+                '500':
+                  $ref: '#/components/responses/responseForErroredServiceRequests'
+                default:
+                  $ref: '#/components/responses/responseForErroredServiceRequests'
+
+  /{controllerInternalPathToMountPointForRpcs}/node={mountName}/yang-ext:mount/backup-and-restore-1-0:abort-restore-operation:
+    parameters:
+      - $ref: '#/components/parameters/user'
+      - $ref: '#/components/parameters/originator'
+      - $ref: '#/components/parameters/x-correlator'
+      - $ref: '#/components/parameters/trace-indicator'
+      - $ref: '#/components/parameters/customer-journey'
+      - $ref: '#/components/parameters/mountName'
+    post:
+      operationId: abortRestoreOperation
+      summary: 'Abort ongoing restore operation'
+      tags:
+        - IndividualServices
+      security:
+        - apiKeyAuth: []
+      responses:
+        '204':
+          description: 'Restore operation successfully aborted'
+          headers:
+            x-correlator:
+              schema:
+                type: string
+                example: '550e8400-e29b-11d4-a716-446655440000'
+              description: 'UUID for the service execution flow that allows to correlate requests and responses. Its value must be identical at the response compared with its corresponding request'
+            exec-time:
+              schema:
+                type: integer
+                example: 1100
+              description: 'Value written by the service provider, reporting the total elapsed time for the execution, including all the additional processing needed to retrieve the data from the backend service. Expressed in milliseconds'
+            backend-time:
+              schema:
+                type: integer
+                example: 850
+              description: 'Value written by the service provider, reporting the elapsed time for data retrieval from the backend (service invocation, database access…). Expressed in milliseconds'
+            life-cycle-state:
+              schema:
+                type: string
+                enum:
+                  - 'EXPERIMENTAL'
+                  - 'OPERATIONAL'
+                  - 'DEPRECATED'
+                  - 'OBSOLETE'
+                  - 'UNKNOWN'
+                  - 'NOT_YET_DEFINED'
+                example: 'EXPERIMENTAL'
+              description: >
+                'Life cycle state of the consumed service
+                find in [/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-op-s-is-455/layer-protocol=0/operation-server-interface-1-0:operation-server-interface-pac/operation-server-interface-configuration/life-cycle-state]'
+        '400':
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+        '401':
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+        '403':
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+        '404':
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+        '429':
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+        '500':
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+        default:
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+      callbacks:
+        PromptForAbortRestoreOperationCausesRestoreOperationBeingAbortedOnDevice:
+          url: #[/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-protocol]://[/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-address/ip-address/ipv-4-address or /core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-address/domain-name]:[/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-port][/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-op-c-is-odl-4-0-2-455/layer-protocol=0/operation-client-interface-1-0:operation-client-interface-pac/operation-client-interface-configuration/operation-name]
+            post:
+              parameters:
+                - name: controllerInternalPathToMountPointForRpcs
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                    description: >
+                      'Controller internal rpc path to the device mount points
+                      from [/core-model-1-4:control-construct/profile-collection/profile=mwdg-1-1-0-string-p-002/string-profile-1-0:string-profile-pac/string-profile-configuration/string-value]'
+                    example: 'rests/operations/network-topology:network-topology/topology=topology-netconf'
+                - name: mountName
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                    example: '222250001'
+                  description: >
+                    'The mountName of the device that is addressed by the request
+                    from {$request.parameters#mountName}'
+              responses:
+                '204':
+                  description: 'OK'
+                '4XX':
+                  $ref: '#/components/responses/responseForErroredServiceRequests'
+                '500':
+                  $ref: '#/components/responses/responseForErroredServiceRequests'
+                default:
+                  $ref: '#/components/responses/responseForErroredServiceRequests'
+
+  /{controllerInternalPathToMountPointForRpcs}/node={mountName}/yang-ext:mount/backup-and-restore-1-0:roll-back-operation:
+    parameters:
+      - $ref: '#/components/parameters/user'
+      - $ref: '#/components/parameters/originator'
+      - $ref: '#/components/parameters/x-correlator'
+      - $ref: '#/components/parameters/trace-indicator'
+      - $ref: '#/components/parameters/customer-journey'
+      - $ref: '#/components/parameters/mountName'
+    post:
+      operationId: rollBackOperation
+      summary: 'Switch back to former configuration'
+      tags:
+        - IndividualServices
+      security:
+        - apiKeyAuth: []
+      responses:
+        '204':
+          description: 'Rollback successfully executed'
+          headers:
+            x-correlator:
+              schema:
+                type: string
+                example: '550e8400-e29b-11d4-a716-446655440000'
+              description: 'UUID for the service execution flow that allows to correlate requests and responses. Its value must be identical at the response compared with its corresponding request'
+            exec-time:
+              schema:
+                type: integer
+                example: 1100
+              description: 'Value written by the service provider, reporting the total elapsed time for the execution, including all the additional processing needed to retrieve the data from the backend service. Expressed in milliseconds'
+            backend-time:
+              schema:
+                type: integer
+                example: 850
+              description: 'Value written by the service provider, reporting the elapsed time for data retrieval from the backend (service invocation, database access…). Expressed in milliseconds'
+            life-cycle-state:
+              schema:
+                type: string
+                enum:
+                  - 'EXPERIMENTAL'
+                  - 'OPERATIONAL'
+                  - 'DEPRECATED'
+                  - 'OBSOLETE'
+                  - 'UNKNOWN'
+                  - 'NOT_YET_DEFINED'
+                example: 'EXPERIMENTAL'
+              description: >
+                'Life cycle state of the consumed service
+                find in [/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-op-s-is-456/layer-protocol=0/operation-server-interface-1-0:operation-server-interface-pac/operation-server-interface-configuration/life-cycle-state]'
+        '400':
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+        '401':
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+        '403':
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+        '404':
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+        '429':
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+        '500':
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+        default:
+          $ref: '#/components/responses/responseForErroredServiceRequests'
+      callbacks:
+        PromptForRollBackOperationCausesPreviousConfigurationBeingRestoredOnDevice:
+          url: #[/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-protocol]://[/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-address/ip-address/ipv-4-address or /core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-address/domain-name]:[/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-port][/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-op-c-is-odl-4-0-2-456/layer-protocol=0/operation-client-interface-1-0:operation-client-interface-pac/operation-client-interface-configuration/operation-name]
+            post:
+              parameters:
+                - name: controllerInternalPathToMountPointForRpcs
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                    description: >
+                      'Controller internal rpc path to the device mount points
+                      from [/core-model-1-4:control-construct/profile-collection/profile=mwdg-1-1-0-string-p-002/string-profile-1-0:string-profile-pac/string-profile-configuration/string-value]'
+                    example: 'rests/operations/network-topology:network-topology/topology=topology-netconf'
+                - name: mountName
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                    example: '222250001'
+                  description: >
+                    'The mountName of the device that is addressed by the request
+                    from {$request.parameters#mountName}'
+              responses:
+                '204':
+                  description: 'OK'
+                '4XX':
+                  $ref: '#/components/responses/responseForErroredServiceRequests'
+                '500':
+                  $ref: '#/components/responses/responseForErroredServiceRequests'
+                default:
+                  $ref: '#/components/responses/responseForErroredServiceRequests'
+
 ########################################################################################################################
 #   Service Layer - Basic Part
 ########################################################################################################################
@@ -13119,848 +13961,6 @@ paths:
           $ref: '#/components/responses/responseForErroredOamRequests'
         default:
           $ref: '#/components/responses/responseForErroredOamRequests'
-
-  /{controllerInternalPathToMountPointForRpcs}/node={mountName}/yang-ext:mount/backup-and-restore-1-0:backup-system:
-    parameters:
-      - $ref: '#/components/parameters/user'
-      - $ref: '#/components/parameters/originator'
-      - $ref: '#/components/parameters/x-correlator'
-      - $ref: '#/components/parameters/trace-indicator'
-      - $ref: '#/components/parameters/customer-journey'
-      - $ref: '#/components/parameters/mountName'
-    post:
-      operationId: backupSystem
-      summary: 'Create and upload a backup file containing device configuration'
-      tags:
-        - IndividualServices
-      security:
-        - apiKeyAuth: []
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              required:
-                - input
-              properties:
-                input:
-                  type: object
-                  required:
-                    - filename
-                    - destination-uri
-                    - force-upload
-                  properties:
-                    filename:
-                      type: string
-                      description: 'Name of the file that is to be created and uploaded towards the SFTP server.'
-                    destination-uri:
-                      type: string
-                      description: 'URI specifying the remote-file-path for uploading the backup file. Format: <protocol>://<host>[:port]/path'
-                    username-at-file-server:
-                      type: string
-                      description: 'Username to access the file server.'
-                    password-at-file-server:
-                      type: string
-                      description: 'Password to access the file server.'
-                    ssh-key:
-                      type: string
-                      description: 'Client key for accessing the file server.'
-                    force-upload:
-                      type: boolean
-                      description: 'File to be overwritten in case already existing on the destination file system.'
-      responses:
-        '200':
-          description: 'Backup operation successfully executed'
-          headers:
-            x-correlator:
-              schema:
-                type: string
-                example: '550e8400-e29b-11d4-a716-446655440000'
-              description: 'UUID for the service execution flow that allows to correlate requests and responses. Its value must be identical at the response compared with its corresponding request'
-            exec-time:
-              schema:
-                type: integer
-                example: 1100
-              description: 'Value written by the service provider, reporting the total elapsed time for the execution, including all the additional processing needed to retrieve the data from the backend service. Expressed in milliseconds'
-            backend-time:
-              schema:
-                type: integer
-                example: 850
-              description: 'Value written by the service provider, reporting the elapsed time for data retrieval from the backend (service invocation, database access…). Expressed in milliseconds'
-            life-cycle-state:
-              schema:
-                type: string
-                enum:
-                  - 'EXPERIMENTAL'
-                  - 'OPERATIONAL'
-                  - 'DEPRECATED'
-                  - 'OBSOLETE'
-                  - 'UNKNOWN'
-                  - 'NOT_YET_DEFINED'
-              example: 'EXPERIMENTAL'
-              description: >
-                'Life cycle state of the consumed service
-                find in [/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-op-s-is-450/layer-protocol=0/operation-server-interface-1-0:operation-server-interface-pac/operation-server-interface-configuration/life-cycle-state]'
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  output:
-                    type: object
-                    properties:
-                      applied-destination-uri:
-                        type: string
-                        description: >
-                          'URI applied for creating the backup file. Format: <protocol>://<host>[:port]/path/<filename>,
-                          default: applied URI unknown
-                          from {$PromptForBackupSystemCausesBackupSystemBeingExecutedOnDevice.responses#applied-destination-uri}'
-        '400':
-          $ref: '#/components/responses/responseForErroredServiceRequests'
-        '401':
-          $ref: '#/components/responses/responseForErroredServiceRequests'
-        '403':
-          $ref: '#/components/responses/responseForErroredServiceRequests'
-        '404':
-          $ref: '#/components/responses/responseForErroredServiceRequests'
-        '429':
-          $ref: '#/components/responses/responseForErroredServiceRequests'
-        '500':
-          $ref: '#/components/responses/responseForErroredServiceRequests'
-        default:
-          $ref: '#/components/responses/responseForErroredServiceRequests'
-      callbacks:
-        PromptForBackupSystemCausesBackupSystemBeingExecutedOnDevice:
-          url: #[/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-protocol]://[/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-address/ip-address/ipv-4-address or /core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-address/domain-name]:[/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-port][/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-op-c-is-odl-4-0-2-450/layer-protocol=0/operation-client-interface-1-0:operation-client-interface-pac/operation-client-interface-configuration/operation-name]
-            post:
-              parameters:
-                - name: controllerInternalPathToMountPointForRpcs
-                  in: path
-                  required: true
-                  schema:
-                    type: string
-                    description: >
-                      'Controller internal rpc path to the device mount points
-                      from [/core-model-1-4:control-construct/profile-collection/profile=mwdg-1-1-0-string-p-002/string-profile-1-0:string-profile-pac/string-profile-configuration/string-value]'
-                    example: 'rests/operations/network-topology:network-topology/topology=topology-netconf'
-                - name: mountName
-                  in: path
-                  required: true
-                  schema:
-                    type: string
-                    example: '222250001'
-                  description: >
-                    'The mountName of the device that is addressed by the request
-                    from {$request.parameters#mountName}'
-              requestBody:
-                required: true
-                content:
-                  application/json:
-                    schema:
-                      type: object
-                      required:
-                        - input
-                      properties:
-                        input:
-                          type: object
-                          required:
-                            - filename
-                            - destination-uri
-                            - force-upload
-                          properties:
-                            filename:
-                              type: string
-                              description: >
-                                'Name of the file that is to be created and uploaded towards the SFTP server.
-                                from {$input.requestBody#filename}'
-                            destination-uri:
-                              type: string
-                              description: >
-                                'URI specifying the remote-file-path for uploading the backup file. Format: <protocol>://<host>[:port]/path
-                                from {$input.requestBody#destination-uri}'
-                            username-at-file-server:
-                              type: string
-                              description: >
-                                'Username to access the file server.
-                                from {$input.requestBody#username-at-file-server}'
-                            password-at-file-server:
-                              type: string
-                              description: >
-                                'Password to access the file server.
-                                from {$input.requestBody#password-at-file-server}'
-                            ssh-key:
-                              type: string
-                              description: >
-                                'Client key for accessing the file server.
-                                from {$input.requestBody#ssh-key}'
-                            force-upload:
-                              type: boolean
-                              description: >
-                                'File to be overwritten in case already existing on the destination file system.
-                                from {$input.requestBody#force-upload}'
-              responses:
-                '200':
-                  description: 'OK'
-                  content:
-                    application/json:
-                      schema:
-                        type: object
-                        properties:
-                          output:
-                            type: object
-                            properties:
-                              applied-destination-uri:
-                                type: string
-                                description: >
-                                  'URI applied for creating the backup file. Format: <protocol>://<host>[:port]/path/<filename>,
-                                  default: applied URI unknown'
-                '4XX':
-                  $ref: '#/components/responses/responseForErroredServiceRequests'
-                '500':
-                  $ref: '#/components/responses/responseForErroredServiceRequests'
-                default:
-                  $ref: '#/components/responses/responseForErroredServiceRequests'
-
-  /{controllerInternalPathToMountPointForRpcs}/node={mountName}/yang-ext:mount/backup-and-restore-1-0:restore-system:
-    parameters:
-      - $ref: '#/components/parameters/user'
-      - $ref: '#/components/parameters/originator'
-      - $ref: '#/components/parameters/x-correlator'
-      - $ref: '#/components/parameters/trace-indicator'
-      - $ref: '#/components/parameters/customer-journey'
-      - $ref: '#/components/parameters/mountName'
-    post:
-      operationId: restoreSystem
-      summary: 'Download and restore device configuration from a backup file'
-      tags:
-        - IndividualServices
-      security:
-        - apiKeyAuth: []
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              required:
-                - input
-              properties:
-                input:
-                  type: object
-                  required:
-                    - filename
-                    - source-uri
-                  properties:
-                    filename:
-                      type: string
-                      description: 'Name of the file, which is to be downloaded.'
-                    source-uri:
-                      type: string
-                      description: 'URI specifying the remote-file-path for downloading the backup file. Format: <protocol>://<host>[:port]/path'
-                    username-at-file-server:
-                      type: string
-                      description: 'Username to access the file server.'
-                    password-at-file-server:
-                      type: string
-                      description: 'Password to access the file server.'
-                    ssh-key:
-                      type: string
-                      description: 'Client key for accessing the file server.'
-      responses:
-        '204':
-          description: 'Restore operation successfully initiated'
-          headers:
-            x-correlator:
-              schema:
-                type: string
-                example: '550e8400-e29b-11d4-a716-446655440000'
-              description: 'UUID for the service execution flow that allows to correlate requests and responses. Its value must be identical at the response compared with its corresponding request'
-            exec-time:
-              schema:
-                type: integer
-                example: 1100
-              description: 'Value written by the service provider, reporting the total elapsed time for the execution, including all the additional processing needed to retrieve the data from the backend service. Expressed in milliseconds'
-            backend-time:
-              schema:
-                type: integer
-                example: 850
-              description: 'Value written by the service provider, reporting the elapsed time for data retrieval from the backend (service invocation, database access…). Expressed in milliseconds'
-            life-cycle-state:
-              schema:
-                type: string
-                enum:
-                  - 'EXPERIMENTAL'
-                  - 'OPERATIONAL'
-                  - 'DEPRECATED'
-                  - 'OBSOLETE'
-                  - 'UNKNOWN'
-                  - 'NOT_YET_DEFINED'
-                example: 'EXPERIMENTAL'
-              description: >
-                'Life cycle state of the consumed service
-                find in [/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-op-s-is-451/layer-protocol=0/operation-server-interface-1-0:operation-server-interface-pac/operation-server-interface-configuration/life-cycle-state]'
-        '400':
-          $ref: '#/components/responses/responseForErroredServiceRequests'
-        '401':
-          $ref: '#/components/responses/responseForErroredServiceRequests'
-        '403':
-          $ref: '#/components/responses/responseForErroredServiceRequests'
-        '404':
-          $ref: '#/components/responses/responseForErroredServiceRequests'
-        '429':
-          $ref: '#/components/responses/responseForErroredServiceRequests'
-        '500':
-          $ref: '#/components/responses/responseForErroredServiceRequests'
-        default:
-          $ref: '#/components/responses/responseForErroredServiceRequests'
-      callbacks:
-        PromptForRestoreSystemCausesRestoreSystemBeingExecutedOnDevice:
-          url: #[/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-protocol]://[/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-address/ip-address/ipv-4-address or /core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-address/domain-name]:[/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-port][/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-op-c-is-odl-4-0-2-451/layer-protocol=0/operation-client-interface-1-0:operation-client-interface-pac/operation-client-interface-configuration/operation-name]
-            post:
-              parameters:
-                - name: controllerInternalPathToMountPointForRpcs
-                  in: path
-                  required: true
-                  schema:
-                    type: string
-                    description: >
-                      'Controller internal rpc path to the device mount points
-                      from [/core-model-1-4:control-construct/profile-collection/profile=mwdg-1-1-0-string-p-002/string-profile-1-0:string-profile-pac/string-profile-configuration/string-value]'
-                    example: 'rests/operations/network-topology:network-topology/topology=topology-netconf'
-                - name: mountName
-                  in: path
-                  required: true
-                  schema:
-                    type: string
-                    example: '222250001'
-                  description: >
-                    'The mountName of the device that is addressed by the request
-                    from {$request.parameters#mountName}'
-              requestBody:
-                required: true
-                content:
-                  application/json:
-                    schema:
-                      type: object
-                      required:
-                        - input
-                      properties:
-                        input:
-                          type: object
-                          required:
-                            - filename
-                            - source-uri
-                          properties:
-                            filename:
-                              type: string
-                              description: >
-                                'Name of the file, which is to be downloaded.
-                                from {$input.requestBody#filename}'
-                            source-uri:
-                              type: string
-                              description: >
-                                'URI specifying the remote-file-path for downloading the backup file. Format: <protocol>://<host>[:port]/path
-                                from {$input.requestBody#source-uri}'
-                            username-at-file-server:
-                              type: string
-                              description: >
-                                'Username to access the file server.
-                                from {$input.requestBody#username-at-file-server}'
-                            password-at-file-server:
-                              type: string
-                              description: >
-                                'Password to access the file server.
-                                from {$input.requestBody#password-at-file-server}'
-                            ssh-key:
-                              type: string
-                              description: >
-                                'Client key for accessing the file server.
-                                from {$input.requestBody#ssh-key}'
-              responses:
-                '204':
-                  description: 'OK'
-                '4XX':
-                  $ref: '#/components/responses/responseForErroredServiceRequests'
-                '500':
-                  $ref: '#/components/responses/responseForErroredServiceRequests'
-                default:
-                  $ref: '#/components/responses/responseForErroredServiceRequests'
-
-  /{controllerInternalPathToMountPointForRpcs}/node={mountName}/yang-ext:mount/backup-and-restore-1-0:apply-restored-configuration:
-    parameters:
-      - $ref: '#/components/parameters/user'
-      - $ref: '#/components/parameters/originator'
-      - $ref: '#/components/parameters/x-correlator'
-      - $ref: '#/components/parameters/trace-indicator'
-      - $ref: '#/components/parameters/customer-journey'
-      - $ref: '#/components/parameters/mountName'
-    post:
-      operationId: applyRestoredConfiguration
-      summary: 'Activate restored device configuration'
-      tags:
-        - IndividualServices
-      security:
-        - apiKeyAuth: []
-      responses:
-        '204':
-          description: 'Restored configuration successfully activated'
-          headers:
-            x-correlator:
-              schema:
-                type: string
-                example: '550e8400-e29b-11d4-a716-446655440000'
-              description: 'UUID for the service execution flow that allows to correlate requests and responses. Its value must be identical at the response compared with its corresponding request'
-            exec-time:
-              schema:
-                type: integer
-                example: 1100
-              description: 'Value written by the service provider, reporting the total elapsed time for the execution, including all the additional processing needed to retrieve the data from the backend service. Expressed in milliseconds'
-            backend-time:
-              schema:
-                type: integer
-                example: 850
-              description: 'Value written by the service provider, reporting the elapsed time for data retrieval from the backend (service invocation, database access…). Expressed in milliseconds'
-            life-cycle-state:
-              schema:
-                type: string
-                enum:
-                  - 'EXPERIMENTAL'
-                  - 'OPERATIONAL'
-                  - 'DEPRECATED'
-                  - 'OBSOLETE'
-                  - 'UNKNOWN'
-                  - 'NOT_YET_DEFINED'
-                example: 'EXPERIMENTAL'
-              description: >
-                'Life cycle state of the consumed service
-                find in [/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-op-s-is-452/layer-protocol=0/operation-server-interface-1-0:operation-server-interface-pac/operation-server-interface-configuration/life-cycle-state]'
-        '400':
-          $ref: '#/components/responses/responseForErroredServiceRequests'
-        '401':
-          $ref: '#/components/responses/responseForErroredServiceRequests'
-        '403':
-          $ref: '#/components/responses/responseForErroredServiceRequests'
-        '404':
-          $ref: '#/components/responses/responseForErroredServiceRequests'
-        '429':
-          $ref: '#/components/responses/responseForErroredServiceRequests'
-        '500':
-          $ref: '#/components/responses/responseForErroredServiceRequests'
-        default:
-          $ref: '#/components/responses/responseForErroredServiceRequests'
-      callbacks:
-        PromptForApplyRestoredConfigurationCausesRestoredConfigurationBeingAppliedOnDevice:
-          url: #[/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-protocol]://[/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-address/ip-address/ipv-4-address or /core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-port][/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-op-c-is-odl-4-0-2-452/layer-protocol=0/operation-client-interface-1-0:operation-client-interface-pac/operation-client-interface-configuration/operation-name]
-            post:
-              parameters:
-                - name: controllerInternalPathToMountPointForRpcs
-                  in: path
-                  required: true
-                  schema:
-                    type: string
-                    description: >
-                      'Controller internal rpc path to the device mount points
-                      from [/core-model-1-4:control-construct/profile-collection/profile=mwdg-1-1-0-string-p-002/string-profile-1-0:string-profile-pac/string-profile-configuration/string-value]'
-                    example: 'rests/operations/network-topology:network-topology/topology=topology-netconf'
-                - name: mountName
-                  in: path
-                  required: true
-                  schema:
-                    type: string
-                    example: '222250001'
-                  description: >
-                    'The mountName of the device that is addressed by the request
-                    from {$request.parameters#mountName}'
-              responses:
-                '204':
-                  description: 'OK'
-                '4XX':
-                  $ref: '#/components/responses/responseForErroredServiceRequests'
-                '500':
-                  $ref: '#/components/responses/responseForErroredServiceRequests'
-                default:
-                  $ref: '#/components/responses/responseForErroredServiceRequests'
-
-  /{controllerInternalPathToMountPointForRpcs}/node={mountName}/yang-ext:mount/backup-and-restore-1-0:confirm-restoration:
-    parameters:
-      - $ref: '#/components/parameters/user'
-      - $ref: '#/components/parameters/originator'
-      - $ref: '#/components/parameters/x-correlator'
-      - $ref: '#/components/parameters/trace-indicator'
-      - $ref: '#/components/parameters/customer-journey'
-      - $ref: '#/components/parameters/mountName'
-    post:
-      operationId: confirmRestoration
-      summary: 'Confirm successful restoration of device configuration'
-      tags:
-        - IndividualServices
-      security:
-        - apiKeyAuth: []
-      responses:
-        '204':
-          description: 'Restoration successfully confirmed'
-          headers:
-            x-correlator:
-              schema:
-                type: string
-                example: '550e8400-e29b-11d4-a716-446655440000'
-              description: 'UUID for the service execution flow that allows to correlate requests and responses. Its value must be identical at the response compared with its corresponding request'
-            exec-time:
-              schema:
-                type: integer
-                example: 1100
-              description: 'Value written by the service provider, reporting the total elapsed time for the execution, including all the additional processing needed to retrieve the data from the backend service. Expressed in milliseconds'
-            backend-time:
-              schema:
-                type: integer
-                example: 850
-              description: 'Value written by the service provider, reporting the elapsed time for data retrieval from the backend (service invocation, database access…). Expressed in milliseconds'
-            life-cycle-state:
-              schema:
-                type: string
-                enum:
-                  - 'EXPERIMENTAL'
-                  - 'OPERATIONAL'
-                  - 'DEPRECATED'
-                  - 'OBSOLETE'
-                  - 'UNKNOWN'
-                  - 'NOT_YET_DEFINED'
-                example: 'EXPERIMENTAL'
-              description: >
-                'Life cycle state of the consumed service
-                find in [/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-op-s-is-453/layer-protocol=0/operation-server-interface-1-0:operation-server-interface-pac/operation-server-interface-configuration/life-cycle-state]'
-        '400':
-          $ref: '#/components/responses/responseForErroredServiceRequests'
-        '401':
-          $ref: '#/components/responses/responseForErroredServiceRequests'
-        '403':
-          $ref: '#/components/responses/responseForErroredServiceRequests'
-        '404':
-          $ref: '#/components/responses/responseForErroredServiceRequests'
-        '429':
-          $ref: '#/components/responses/responseForErroredServiceRequests'
-        '500':
-          $ref: '#/components/responses/responseForErroredServiceRequests'
-        default:
-          $ref: '#/components/responses/responseForErroredServiceRequests'
-      callbacks:
-        PromptForConfirmRestorationCausesRestorationBeingConfirmedOnDevice:
-          url: #[/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-protocol]://[/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-address/ip-address/ipv-4-address or /core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-address/domain-name]:[/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-port][/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-op-c-is-odl-4-0-2-453/layer-protocol=0/operation-client-interface-1-0:operation-client-interface-pac/operation-client-interface-configuration/operation-name]
-            post:
-              parameters:
-                - name: controllerInternalPathToMountPointForRpcs
-                  in: path
-                  required: true
-                  schema:
-                    type: string
-                    description: >
-                      'Controller internal rpc path to the device mount points
-                      from [/core-model-1-4:control-construct/profile-collection/profile=mwdg-1-1-0-string-p-002/string-profile-1-0:string-profile-pac/string-profile-configuration/string-value]'
-                    example: 'rests/operations/network-topology:network-topology/topology=topology-netconf'
-                - name: mountName
-                  in: path
-                  required: true
-                  schema:
-                    type: string
-                    example: '222250001'
-                  description: >
-                    'The mountName of the device that is addressed by the request
-                    from {$request.parameters#mountName}'
-              responses:
-                '204':
-                  description: 'OK'
-                '4XX':
-                  $ref: '#/components/responses/responseForErroredServiceRequests'
-                '500':
-                  $ref: '#/components/responses/responseForErroredServiceRequests'
-                default:
-                  $ref: '#/components/responses/responseForErroredServiceRequests'
-
-  /{controllerInternalPathToMountPointForRpcs}/node={mountName}/yang-ext:mount/backup-and-restore-1-0:abort-backup-operation:
-    parameters:
-      - $ref: '#/components/parameters/user'
-      - $ref: '#/components/parameters/originator'
-      - $ref: '#/components/parameters/x-correlator'
-      - $ref: '#/components/parameters/trace-indicator'
-      - $ref: '#/components/parameters/customer-journey'
-      - $ref: '#/components/parameters/mountName'
-    post:
-      operationId: abortBackupOperation
-      summary: 'Abort ongoing backup operation'
-      tags:
-        - IndividualServices
-      security:
-        - apiKeyAuth: []
-      responses:
-        '204':
-          description: 'Backup operation successfully aborted'
-          headers:
-            x-correlator:
-              schema:
-                type: string
-                example: '550e8400-e29b-11d4-a716-446655440000'
-              description: 'UUID for the service execution flow that allows to correlate requests and responses. Its value must be identical at the response compared with its corresponding request'
-            exec-time:
-              schema:
-                type: integer
-                example: 1100
-              description: 'Value written by the service provider, reporting the total elapsed time for the execution, including all the additional processing needed to retrieve the data from the backend service. Expressed in milliseconds'
-            backend-time:
-              schema:
-                type: integer
-                example: 850
-              description: 'Value written by the service provider, reporting the elapsed time for data retrieval from the backend (service invocation, database access…). Expressed in milliseconds'
-            life-cycle-state:
-              schema:
-                type: string
-                enum:
-                  - 'EXPERIMENTAL'
-                  - 'OPERATIONAL'
-                  - 'DEPRECATED'
-                  - 'OBSOLETE'
-                  - 'UNKNOWN'
-                  - 'NOT_YET_DEFINED'
-                example: 'EXPERIMENTAL'
-              description: >
-                'Life cycle state of the consumed service
-                find in [/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-op-s-is-454/layer-protocol=0/operation-server-interface-1-0:operation-server-interface-pac/operation-server-interface-configuration/life-cycle-state]'
-        '400':
-          $ref: '#/components/responses/responseForErroredServiceRequests'
-        '401':
-          $ref: '#/components/responses/responseForErroredServiceRequests'
-        '403':
-          $ref: '#/components/responses/responseForErroredServiceRequests'
-        '404':
-          $ref: '#/components/responses/responseForErroredServiceRequests'
-        '429':
-          $ref: '#/components/responses/responseForErroredServiceRequests'
-        '500':
-          $ref: '#/components/responses/responseForErroredServiceRequests'
-        default:
-          $ref: '#/components/responses/responseForErroredServiceRequests'
-      callbacks:
-        PromptForAbortBackupOperationCausesBackupOperationBeingAbortedOnDevice:
-          url: #[/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-protocol]://[/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-address/ip-address/ipv-4-address or /core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-address/domain-name]:[/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-port][/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-op-c-is-odl-4-0-2-454/layer-protocol=0/operation-client-interface-1-0:operation-client-interface-pac/operation-client-interface-configuration/operation-name]
-            post:
-              parameters:
-                - name: controllerInternalPathToMountPointForRpcs
-                  in: path
-                  required: true
-                  schema:
-                    type: string
-                    description: >
-                      'Controller internal rpc path to the device mount points
-                      from [/core-model-1-4:control-construct/profile-collection/profile=mwdg-1-1-0-string-p-002/string-profile-1-0:string-profile-pac/string-profile-configuration/string-value]'
-                    example: 'rests/operations/network-topology:network-topology/topology=topology-netconf'
-                - name: mountName
-                  in: path
-                  required: true
-                  schema:
-                    type: string
-                    example: '222250001'
-                  description: >
-                    'The mountName of the device that is addressed by the request
-                    from {$request.parameters#mountName}'
-              responses:
-                '204':
-                  description: 'OK'
-                '4XX':
-                  $ref: '#/components/responses/responseForErroredServiceRequests'
-                '500':
-                  $ref: '#/components/responses/responseForErroredServiceRequests'
-                default:
-                  $ref: '#/components/responses/responseForErroredServiceRequests'
-
-  /{controllerInternalPathToMountPointForRpcs}/node={mountName}/yang-ext:mount/backup-and-restore-1-0:abort-restore-operation:
-    parameters:
-      - $ref: '#/components/parameters/user'
-      - $ref: '#/components/parameters/originator'
-      - $ref: '#/components/parameters/x-correlator'
-      - $ref: '#/components/parameters/trace-indicator'
-      - $ref: '#/components/parameters/customer-journey'
-      - $ref: '#/components/parameters/mountName'
-    post:
-      operationId: abortRestoreOperation
-      summary: 'Abort ongoing restore operation'
-      tags:
-        - IndividualServices
-      security:
-        - apiKeyAuth: []
-      responses:
-        '204':
-          description: 'Restore operation successfully aborted'
-          headers:
-            x-correlator:
-              schema:
-                type: string
-                example: '550e8400-e29b-11d4-a716-446655440000'
-              description: 'UUID for the service execution flow that allows to correlate requests and responses. Its value must be identical at the response compared with its corresponding request'
-            exec-time:
-              schema:
-                type: integer
-                example: 1100
-              description: 'Value written by the service provider, reporting the total elapsed time for the execution, including all the additional processing needed to retrieve the data from the backend service. Expressed in milliseconds'
-            backend-time:
-              schema:
-                type: integer
-                example: 850
-              description: 'Value written by the service provider, reporting the elapsed time for data retrieval from the backend (service invocation, database access…). Expressed in milliseconds'
-            life-cycle-state:
-              schema:
-                type: string
-                enum:
-                  - 'EXPERIMENTAL'
-                  - 'OPERATIONAL'
-                  - 'DEPRECATED'
-                  - 'OBSOLETE'
-                  - 'UNKNOWN'
-                  - 'NOT_YET_DEFINED'
-                example: 'EXPERIMENTAL'
-              description: >
-                'Life cycle state of the consumed service
-                find in [/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-op-s-is-455/layer-protocol=0/operation-server-interface-1-0:operation-server-interface-pac/operation-server-interface-configuration/life-cycle-state]'
-        '400':
-          $ref: '#/components/responses/responseForErroredServiceRequests'
-        '401':
-          $ref: '#/components/responses/responseForErroredServiceRequests'
-        '403':
-          $ref: '#/components/responses/responseForErroredServiceRequests'
-        '404':
-          $ref: '#/components/responses/responseForErroredServiceRequests'
-        '429':
-          $ref: '#/components/responses/responseForErroredServiceRequests'
-        '500':
-          $ref: '#/components/responses/responseForErroredServiceRequests'
-        default:
-          $ref: '#/components/responses/responseForErroredServiceRequests'
-      callbacks:
-        PromptForAbortRestoreOperationCausesRestoreOperationBeingAbortedOnDevice:
-          url: #[/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-protocol]://[/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-address/ip-address/ipv-4-address or /core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-address/domain-name]:[/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-port][/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-op-c-is-odl-4-0-2-455/layer-protocol=0/operation-client-interface-1-0:operation-client-interface-pac/operation-client-interface-configuration/operation-name]
-            post:
-              parameters:
-                - name: controllerInternalPathToMountPointForRpcs
-                  in: path
-                  required: true
-                  schema:
-                    type: string
-                    description: >
-                      'Controller internal rpc path to the device mount points
-                      from [/core-model-1-4:control-construct/profile-collection/profile=mwdg-1-1-0-string-p-002/string-profile-1-0:string-profile-pac/string-profile-configuration/string-value]'
-                    example: 'rests/operations/network-topology:network-topology/topology=topology-netconf'
-                - name: mountName
-                  in: path
-                  required: true
-                  schema:
-                    type: string
-                    example: '222250001'
-                  description: >
-                    'The mountName of the device that is addressed by the request
-                    from {$request.parameters#mountName}'
-              responses:
-                '204':
-                  description: 'OK'
-                '4XX':
-                  $ref: '#/components/responses/responseForErroredServiceRequests'
-                '500':
-                  $ref: '#/components/responses/responseForErroredServiceRequests'
-                default:
-                  $ref: '#/components/responses/responseForErroredServiceRequests'
-
-  /{controllerInternalPathToMountPointForRpcs}/node={mountName}/yang-ext:mount/backup-and-restore-1-0:roll-back-operation:
-    parameters:
-      - $ref: '#/components/parameters/user'
-      - $ref: '#/components/parameters/originator'
-      - $ref: '#/components/parameters/x-correlator'
-      - $ref: '#/components/parameters/trace-indicator'
-      - $ref: '#/components/parameters/customer-journey'
-      - $ref: '#/components/parameters/mountName'
-    post:
-      operationId: rollBackOperation
-      summary: 'Switch back to former configuration'
-      tags:
-        - IndividualServices
-      security:
-        - apiKeyAuth: []
-      responses:
-        '204':
-          description: 'Rollback successfully executed'
-          headers:
-            x-correlator:
-              schema:
-                type: string
-                example: '550e8400-e29b-11d4-a716-446655440000'
-              description: 'UUID for the service execution flow that allows to correlate requests and responses. Its value must be identical at the response compared with its corresponding request'
-            exec-time:
-              schema:
-                type: integer
-                example: 1100
-              description: 'Value written by the service provider, reporting the total elapsed time for the execution, including all the additional processing needed to retrieve the data from the backend service. Expressed in milliseconds'
-            backend-time:
-              schema:
-                type: integer
-                example: 850
-              description: 'Value written by the service provider, reporting the elapsed time for data retrieval from the backend (service invocation, database access…). Expressed in milliseconds'
-            life-cycle-state:
-              schema:
-                type: string
-                enum:
-                  - 'EXPERIMENTAL'
-                  - 'OPERATIONAL'
-                  - 'DEPRECATED'
-                  - 'OBSOLETE'
-                  - 'UNKNOWN'
-                  - 'NOT_YET_DEFINED'
-                example: 'EXPERIMENTAL'
-              description: >
-                'Life cycle state of the consumed service
-                find in [/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-op-s-is-456/layer-protocol=0/operation-server-interface-1-0:operation-server-interface-pac/operation-server-interface-configuration/life-cycle-state]'
-        '400':
-          $ref: '#/components/responses/responseForErroredServiceRequests'
-        '401':
-          $ref: '#/components/responses/responseForErroredServiceRequests'
-        '403':
-          $ref: '#/components/responses/responseForErroredServiceRequests'
-        '404':
-          $ref: '#/components/responses/responseForErroredServiceRequests'
-        '429':
-          $ref: '#/components/responses/responseForErroredServiceRequests'
-        '500':
-          $ref: '#/components/responses/responseForErroredServiceRequests'
-        default:
-          $ref: '#/components/responses/responseForErroredServiceRequests'
-      callbacks:
-        PromptForRollBackOperationCausesPreviousConfigurationBeingRestoredOnDevice:
-          url: #[/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-protocol]://[/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-address/ip-address/ipv-4-address or /core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-address/domain-name]:[/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-tcp-c-odl-4-0-2-000/layer-protocol=0/tcp-client-interface-1-0:tcp-client-interface-pac/tcp-client-interface-configuration/remote-port][/core-model-1-4:control-construct/logical-termination-point=mwdg-1-1-0-op-c-is-odl-4-0-2-456/layer-protocol=0/operation-client-interface-1-0:operation-client-interface-pac/operation-client-interface-configuration/operation-name]
-            post:
-              parameters:
-                - name: controllerInternalPathToMountPointForRpcs
-                  in: path
-                  required: true
-                  schema:
-                    type: string
-                    description: >
-                      'Controller internal rpc path to the device mount points
-                      from [/core-model-1-4:control-construct/profile-collection/profile=mwdg-1-1-0-string-p-002/string-profile-1-0:string-profile-pac/string-profile-configuration/string-value]'
-                    example: 'rests/operations/network-topology:network-topology/topology=topology-netconf'
-                - name: mountName
-                  in: path
-                  required: true
-                  schema:
-                    type: string
-                    example: '222250001'
-                  description: >
-                    'The mountName of the device that is addressed by the request
-                    from {$request.parameters#mountName}'
-              responses:
-                '204':
-                  description: 'OK'
-                '4XX':
-                  $ref: '#/components/responses/responseForErroredServiceRequests'
-                '500':
-                  $ref: '#/components/responses/responseForErroredServiceRequests'
-                default:
-                  $ref: '#/components/responses/responseForErroredServiceRequests'
 
 ########################################################################################################################
 #   Common Components
